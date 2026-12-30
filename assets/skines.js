@@ -45,7 +45,7 @@ vel.addEventListener("click",function(){var top=el.offsetTop,L=el.offsetHeight-i
 /* the gallery: 0-0.06 title leaves · 0.02-0.9 the walk · 0.9-1 into the lilac wall, which becomes the first drawing */
 (function(){var wk=$("#walk"),pn=$(".sk-pin",wk),li=[].slice.call(wk.querySelectorAll(".wk li")),ws=JSON.parse(wk.dataset.works),wt=$(".wt",wk),we=$(".we",wk),A=null,pw=0,ox=0,oy=0,G={x:0,y:0,a:0,b:0,gx:0,gy:0},go2=false,ls=0,vis=false,mh=$(".mh");
 if(!K.isDesktop()||!window.Aithousa)return;
-try{A=Aithousa(pn,ws,{tint:[169,167,207],stop:function(w,h){return Math.min(376*1.6*h/w,330*1.6)*.95}})}catch(e){A=null}
+try{A=Aithousa(pn,ws,{fish:"img/fish.webp",tint:[169,167,207],stop:function(w,h){return Math.min(376*1.6*h/w,330*1.6)*.95}})}catch(e){A=null}
 if(!A)return;wk.classList.add("w3");A.size();mh.classList.add("gone");
 function paint(){A.render(pw,G.x,G.y);var a=r(pw,.004,.05);wt.style.opacity=(1-a).toFixed(3);wt.style.visibility=a>=1?"hidden":"visible";wt.style.transform="translateX("+(-120*sm(a)).toFixed(1)+"px)";
  var bx=ws.filter(function(w){return !w.t}).map(function(w){var h=w.h||60,b=A.at(w.x,w.p,-w.z);if(!b)return null;var hw=Math.max((w._w||h*(w.asp||.5))/2,14)*b.s;return {l:b.x-hw,r:b.x+hw,t:b.y-h*b.s,b:b.y,d:b.d}});
@@ -55,7 +55,10 @@ function paint(){A.render(pw,G.x,G.y);var a=r(pw,.004,.05);wt.style.opacity=(1-a
  var c=A.at(0,165,-A.LEN);we.style.opacity=sm(K.range(pw,.8,.9)).toFixed(3);if(c)we.style.transform="translate3d("+c.x.toFixed(1)+"px,"+c.y.toFixed(1)+"px,0) translate(-50%,-50%) scale("+(c.s*.52).toFixed(3)+")"}
 function tick(t){if(!vis){go2=false;return}var dt=Math.min(.05,(t-ls)/1000),w=3.2;ls=t;[['x','a','gx'],['y','b','gy']].forEach(function(q){var d=G[q[0]]-G[q[2]],u=(G[q[1]]+w*d)*dt,e=Math.exp(-w*dt);G[q[0]]=G[q[2]]+(d+u)*e;G[q[1]]=(G[q[1]]-w*u)*e});paint();if(Math.abs(G.x-G.gx)+Math.abs(G.y-G.gy)>.001)requestAnimationFrame(tick);else go2=false}
 function kick(){if(!go2&&vis){go2=true;ls=performance.now();requestAnimationFrame(tick)}}
-A.ask=kick;pn.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){G.gx=e.clientX/innerWidth*2-1;G.gy=e.clientY/innerHeight*2-1;kick()}},{passive:true});
+A.ask=kick;
+/* one painting hangs crooked. Point at it and it straightens, for good */
+var cr=ws.filter(function(w){return/quality-of-the-sky/.test(w.src)})[0];if(cr){cr.tilt=.075;li[ws.indexOf(cr)].addEventListener("pointerenter",function(){var t0=0;if(!cr.tilt||cr.go)return;cr.go=1;requestAnimationFrame(function f(t){t0=t0||t;var s=(t-t0)/1000,q=5*s;cr.tilt=s>1.6?0:.075*(1+q)*Math.exp(-q);paint();if(cr.tilt)requestAnimationFrame(f)})})}
+pn.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){G.gx=e.clientX/innerWidth*2-1;G.gy=e.clientY/innerHeight*2-1;kick()}},{passive:true});
 new IntersectionObserver(function(e){vis=e[0].isIntersecting;kick()}).observe(pn);addEventListener("resize",function(){A.size();kick()});
 K.skini(wk,{telos:.3,grapse:function(p){pw=p;if(vis)paint()}})})();
 /* minds */

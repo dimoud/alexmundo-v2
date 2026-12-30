@@ -23,6 +23,9 @@ var pic=prog(VS,LIGHT+"in vec3 w;in vec2 q;out vec4 c;uniform sampler2D m;unifor
 var vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 var af=gl.getExtension("EXT_texture_filter_anisotropic");
 works.forEach(function(w){var im=new Image();im.onload=function(){w.asp=im.naturalWidth/im.naturalHeight;var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,8);w.tex=t;api.ask()};im.src=w.src});
+var fT=null,fP=0;(function(){var im=new Image();im.onload=function(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);fT=t;api.ask()};im.src=o.fish})();
+/* a goldfish that exists only in the reflection: the floor is water */
+function koi(){if(!fT)return;var p=use(pic),a=fP*30,x=58*Math.sin(a),v=Math.cos(a),k=Math.abs(v)<.18?(v<0?-.18:.18):v,wd=92*-k,z=cam[2]-800-60*Math.sin(a*.7);if(z<-LEN+60)return;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fT);gl.uniform1f(p.u.fl,0);gl.uniform1f(p.u.sd,0);gl.uniform1f(p.u.br,1.45);quad(p,[x-wd/2,-82+6*Math.sin(a*1.6),z],[wd,8*v,0],[0,71,0])}
 var lights=new Float32Array(N*4);works.forEach(function(w,i){lights.set([w.x,150,w.z,w.t?1:0],i*4)});
 var cam=[0,EYE,0],R=new Float32Array(9),F=[1,1],W=1,H=1,yaw=0,pit=0,C=1,S=0,CP=1,SP=0;
 function use(p){gl.useProgram(p);gl.uniform3fv(p.u.cam,cam);gl.uniformMatrix3fv(p.u.R,false,R);gl.uniform2fv(p.u.F,F);if(p.u.L)gl.uniform4fv(p.u.L,lights);return p}
@@ -36,7 +39,8 @@ function draw(fl){var p=use(pic);gl.uniform1f(p.u.fl,fl);gl.uniform1f(p.u.sd,0);
  order.forEach(function(w){if(!w.tex)return;var dz=cam[2]+w.z;if(dz<-120||dz>2300)return;gl.bindTexture(gl.TEXTURE_2D,w.tex);
   if(w.t){var a=w.w,h=w.w/w.asp,sd=w.side,x=w.x,z0=-w.z+(sd<0?a/2:-a/2),s=[0,0,sd<0?-a:a];if(fl)return;
    gl.uniform1f(p.u.sd,1);quad(p,[x+sd*2,w.y-h/2-a*.13,z0+(sd<0?a*.09:-a*.09)],[0,0,s[2]*1.18],[0,h*1.16,0]);gl.uniform1f(p.u.sd,0);gl.uniform1f(p.u.br,1);
-   var t=4;quad(p,[x-sd*t,w.y-h/2,z0],s,[0,h,0]);return}
+   var t=4,g=w.tilt||0,cg=Math.cos(g),sg=Math.sin(g),cy=w.y,cz=-w.z,S2=[0,a*sg,s[2]*cg],T2=[0,h*cg,(sd<0?1:-1)*h*sg];
+   quad(p,[x-sd*t,cy-S2[1]/2-T2[1]/2,cz-S2[2]/2-T2[2]/2],S2,T2);return}
   var f=fig(w);gl.uniform1f(p.u.br,1.04);if(fl){f.o[1]*=-1;f.t[1]*=-1}quad(p,f.o,f.s,f.t)})}
 var order=works.slice().sort(function(a,b){return b.z-a.z}),tint=o.tint.map(function(v){return v/255});
 var api={LEN:LEN,ask:function(){},size:size,ready:function(){return works.filter(function(w){return w.tex}).length},
@@ -49,7 +53,7 @@ var api={LEN:LEN,ask:function(){},size:size,ready:function(){return works.filter
   R.set([C,S*SP,-S*CP,0,CP,SP,S,-C*SP,C*CP]);
   F=[2*P*H/W,2*P];
   gl.clearColor(.018,.022,.028,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  plinths(1);gl.depthMask(false);draw(1);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
+  fP=p;plinths(1);gl.depthMask(false);draw(1);koi();gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);var q=use(room);gl.uniform1f(q.u.len,LEN);gl.uniform3fv(q.u.tint,tint);var D=LEN+900;
   gl.uniform1i(q.u.k,0);quad(q,[-W2,0,900],[W2*2,0,0],[0,0,-D]);gl.uniform1i(q.u.k,2);quad(q,[-W2,HH,900],[W2*2,0,0],[0,0,-D]);gl.uniform1i(q.u.k,1);quad(q,[-W2,0,900],[0,0,-D],[0,HH,0]);quad(q,[W2,0,900],[0,0,-D],[0,HH,0]);gl.uniform1i(q.u.k,3);quad(q,[-W2,0,-LEN],[W2*2,0,0],[0,HH,0]);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);plinths(0);gl.depthMask(false);draw(0);gl.depthMask(true)},
