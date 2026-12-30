@@ -34,15 +34,10 @@ var tx=null;D.addEventListener("touchstart",function(e){tx=hd.classList.contains
 var he=0;function hm(){he=hero?hero.offsetTop+hero.offsetHeight-70:0}hm();addEventListener("load",hm);addEventListener("resize",hm);
 function top(){var y=scrollY;if(Math.abs(y-ly)>6){hd.classList.toggle("up",y>ly&&y>120);if(hd.classList.contains("open")&&Math.abs(y-ly)>30)menu(false);ly=y}if(dark)hd.classList.toggle("on",y>he)}
 addEventListener("scroll",function(){requestAnimationFrame(top)},{passive:true});top();
+/* small screens: one calm arrival, slightly before the element is seen */
+if(matchMedia("(max-width:1068px)").matches){var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ao.unobserve(e.target)}})},{rootMargin:"0px 0px 6% 0px"});$$(".grid>li,.wb,.sh,.minds>ul,.im,.tx>*,.sx>*,.nb,.gl~.de dl,.dg").forEach(function(e){if(e.getBoundingClientRect().top>innerHeight*.96){e.classList.add("ap");ao.observe(e)}})}
 /* appear when really on screen */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.2,rootMargin:"0px 0px -6% 0px"});$$("[data-v]").forEach(function(e){io.observe(e)});
-/* scroll with momentum (critically damped spring): cards close like a zip, the painting steps back. Reversible, desktop only. */
-var DK=matchMedia("(min-width:1069px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
-if(DK.matches){var it=[],run=false,ck=function(v){return Math.max(0,Math.min(1,v))};
- $$(".zip").forEach(function(g){var li=$$("li",g);li.forEach(function(l){it.push({b:l,f:function(p){var r=g.getBoundingClientRect(),c=(l.offsetLeft+l.offsetWidth/2-g.offsetLeft-g.offsetWidth/2)/g.offsetWidth*3,o=1-p;l.style.transform=o<.001?"":"translate("+(c*78*o).toFixed(1)+"px,"+((Math.abs(c)<.3?64:22)*o).toFixed(1)+"px)"}})})});
- $$("[data-zoom]").forEach(function(z){var im=$("img",z);it.push({b:z,k:1.25,f:function(p){im.style.transform="scale("+(2.1-1.1*p).toFixed(4)+")"}})});
- var geo=function(){it.forEach(function(s){var y=0,e=s.b;while(e){y+=e.offsetTop;e=e.offsetParent}s.y=y;s.h=s.b.offsetHeight})},fr=function(t){run=false;var y=scrollY,vh=innerHeight,more=false;it.forEach(function(s){if(y+vh*1.4<s.y||y>s.y+s.h+vh*.4){s.c=undefined;return}var g=ck((y+vh-s.y)/(vh*(s.k||.62)));if(s.c===undefined){s.c=g;s.v=0;s.t=0;s.f(g);return}var dt=s.t?Math.min(.05,(t-s.t)/1000):1/60,d=s.c-g,q=(s.v+6*d)*dt,e=Math.exp(-6*dt);s.c=g+(d+q)*e;s.v=(s.v-6*q)*e;if(Math.abs(g-s.c)<.0005&&Math.abs(s.v)<.002){s.c=g;s.t=0}else{s.t=t;more=true}s.f(ck(s.c))});if(more)rq()},rq=function(){if(!run){run=true;requestAnimationFrame(fr)}};
- geo();addEventListener("load",function(){geo();rq()});addEventListener("resize",function(){geo();rq()});addEventListener("scroll",rq,{passive:true});if(window.ResizeObserver)new ResizeObserver(function(){geo();rq()}).observe(D.body);rq()}
 /* forms */
 $$("form[data-form]").forEach(function(f){var k=f.dataset.form,msg=$(".msg",f);
  function chk(x){var e=D.getElementById(x.getAttribute("aria-describedby")),m=!x.value.trim()?(x.type==="email"?"Please enter your email.":"Please fill in this field."):!x.checkValidity()?"This email does not look right, e.g. name@example.com.":"";if(e)e.textContent=m;x.setAttribute("aria-invalid",!!m);return!m}

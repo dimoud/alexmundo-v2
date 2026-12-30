@@ -80,7 +80,7 @@ main{flex:1 0 auto;min-width:0;width:100%}
 .mk{position:relative;flex:0 0 min(78vw,360px);scroll-snap-align:center;background:var(--c);border-radius:6px;overflow:hidden;padding:0 16px 16px}.mk .ma{width:100%}.mk h3{font-size:var(--fs-2);margin-top:12px}.mk h3 a{text-decoration:none}.mk h3 a::after{content:"";position:absolute;inset:0}.mk p{line-height:1.5}
 .minds.sk-kylisi .sk-pin{display:block;overflow:hidden;padding:0}
 .sk-kylisi .mk{position:absolute;inset:0;border-radius:0;padding:0;visibility:hidden}.sk-kylisi .mk:first-child{visibility:visible}
-.sk-kylisi .ma{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);--g:62%;
+.sk-kylisi .ma{position:absolute;left:50%;bottom:-16px;height:calc(100% + 16px);width:auto;max-width:none;transform:translateX(-50%) rotate(var(--sw,0deg));transform-origin:50% 100%;--g:62%;
 -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(to top,#000 calc(var(--g) - 9%),transparent var(--g));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(to top,#000 calc(var(--g) - 9%),transparent var(--g));mask-composite:intersect}
 .sk-kylisi .mt,.sk-kylisi .mp{position:absolute;bottom:11vh;width:min(24vw,300px)}.sk-kylisi .mt{left:var(--edge)}.sk-kylisi .mp{right:var(--edge);text-align:right}
 .sk-kylisi .mk h3{font-size:var(--fs-1);margin:0 0 8px}.sk-kylisi .mk p{font-size:var(--fs-3)}.sk-kylisi .mp p+p{font-size:var(--fs-4)}.sk-kylisi .mp{min-height:0}
@@ -134,7 +134,13 @@ footer{position:relative;background:var(--ink);color:#fff;--xsig-color:#c4ccd4}.
 .js [data-v=open] img{clip-path:inset(0 0 0 100%);transition:clip-path 1.3s var(--ease)}.js .rv [data-v=open] img{clip-path:inset(0 100% 0 0)}.js [data-v=open].in img{clip-path:inset(0)}
 .js [data-v=near] img{animation:near 1.8s var(--ease) both}@keyframes near{from{transform:scale(1.06)}}
 .js [data-v=draw] .dm{stroke-dasharray:1;stroke-dashoffset:1}.js [data-v=draw].in .dm{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s .2s var(--ease)}
-.zip>li{will-change:transform}}
+.ormi .grid>li,.ormi .ph img,.ormi .im img,.ormi .si img{will-change:transform}.ormi .ph img{transition:none}.ormi .ph{transition:scale .7s var(--ease)}.ormi .card a:hover .ph{scale:1.018}
+.ormi .kar>.card{transform:translate3d(var(--vx,0),0,0)}
+/* το όνομα έρχεται με ορμή, μία φορά */
+.hero .h1 h1 span,.hero .h1>p,.hero .h1 .bts{animation:come 1.5s cubic-bezier(.12,.8,.18,1) both}.hero .h1 h1 span:last-child{animation-delay:.1s}.hero .h1>p{animation-delay:.2s}.hero .h1 .bts{animation-delay:.3s}
+@keyframes come{from{translate:-16vw 0;opacity:0}}}
+/* κινητό: μία ήρεμη άφιξη, λίγο πριν φανεί */
+@media (max-width:1068px) and (prefers-reduced-motion:no-preference){.js .ap{translate:0 18px;opacity:0;transition:translate .7s var(--ease),opacity .5s}.js .ap.in{translate:0 0;opacity:1}}
 @media (max-width:1068px){.od4>li{width:calc((100% - 48px)/3)}.g4{grid-template-columns:repeat(3,1fr)}#nav ul{gap:20px}.hd>.edge{gap:18px}}
 @media (max-width:900px){.rl{padding-top:44px}
 :root{--edge:20px;--fs-1:26px;--fs-2:20px;--fs-3:16px;--fs-4:15px;--sec:44px}
