@@ -210,6 +210,8 @@ input[type=text],input[type=email],textarea{background:#0b0d10;border-color:#6b7
 .wt{padding-bottom:16px}.wk{padding-bottom:32px}.tri{gap:8px}.tri a{height:210px}.tri span{font-size:16px;padding:40px 10px 10px;text-align:center}.three{padding-top:16px}
 .ch{height:auto;min-height:0;aspect-ratio:4/5;max-height:84svh;width:100%}.cd{inset:auto 16px 14px;font-size:13px}.cd span:first-child{display:none}.cd strong{width:auto;font-size:15px}.ch img{height:78%}.ch img.wide{width:94vw}}
 .walk:not(.w3) .sk-pin{height:auto;min-height:0}
+.cd b{grid-area:1/1;font-size:var(--fs-3);font-weight:700}.cd span:first-of-type{grid-row:2!important}.cd span:nth-of-type(2){grid-row:3!important;color:var(--mut)}.cd strong{grid-area:1/2/4/3!important}
+@media (max-width:900px){.cd{grid-template-columns:1fr auto}.cd span:first-of-type{display:none}.cd span:nth-of-type(2){display:block}}
 /* ============================================================
    ΥΠΟΓΡΑΦΗ SELIDIO DESIGNS, v2 (29/12/2026): ίδια σε όλους τους ιστότοπους
    Μία γραμμή: Σχεδίαση ιστοτόπου, σήμα, όνομα | δικαιώματα και έτος. Φόντο, χρώμα και γράμματα τα παίρνει από το υποσέλιδο της σελίδας.
