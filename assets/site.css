@@ -165,6 +165,51 @@ footer{position:relative;background:var(--ink);color:#fff;--xsig-color:#c4ccd4}.
 html:not(.js) .ka{object-fit:cover}html:not(.js) .fish{display:none}
 .open .bag{visibility:hidden}
 @media (min-width:600px) and (max-width:900px){.km{height:74%}.ht{--hw:320px}.h1{bottom:44px}.bts{max-width:440px;margin-inline:auto}.g3,.g4{grid-template-columns:repeat(3,1fr)}.od>li,.od4>li{width:calc((100% - 24px)/3)}}
+
+/* ═════════ σκούρα αίθουσα: όλη η σελίδα ═════════ */
+:root{--tx:#f0f2f4;--mut:#a4adb7;--wall:#0b0d10;--pap:#14181d;--line:#2c333b;--fish:#ff6a3d}
+html{background:#0b0d10;color-scheme:dark}body{color:var(--tx)}
+.bt{background:var(--tx);color:#10161d}.bt:hover,.hero .bt:hover,.st .bt:hover{background:var(--fish);color:#1b0a04}
+.hd{background:rgba(11,13,16,.94)}footer{background:#07080a;border-top:1px solid #1d2228}#nav{color:inherit}
+.ph,.gl button{background:#171b20}.wl{background:none}.tk{--t:#060708}.tsx .ph,.kar .ph{background:#171b20}
+.bag b{color:#1b0a04}::selection{color:#1b0a04}.er,.nb .er{color:#ff9a7a}
+input[type=text],input[type=email],textarea{background:#0b0d10;border-color:#6b7682;color:var(--tx)}.op span,.chips button,.it .q button{border-color:#6b7682}
+.op input:checked+span{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}.op i{border-color:rgba(255,255,255,.35)}.chips [aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:#10161d}
+.gr,.dm{stroke:var(--tx)}.dg text{fill:var(--tx)}.mn path{fill:#4a545f}.pl{fill:#2a3138}.ob{fill:#7a3a26;fill:color-mix(in srgb,var(--fish) 42%,#0b0d10)}
+.bar{background:var(--tx);color:#10161d}.bar .bt{background:#10161d;color:#fff}.minds,.mk{color:#10161d}
+/* πρώτη οθόνη: το αγόρι μέσα στο όνομα */
+.big{position:absolute;inset:0;margin:0;pointer-events:none;font-kerning:none;font-weight:800;line-height:.72;text-transform:uppercase;letter-spacing:0;--f:min(23.2vw,41svh);font-size:var(--f)}
+.big span{position:absolute;left:4vw;right:4vw;display:flex;justify-content:space-between}.big .b1{top:calc(50% - var(--f)*1.02)}.big .b2{top:calc(50% + var(--f)*.36)}h1.big .b2{visibility:hidden}
+.big i{font-style:normal;display:block;height:.72em;line-height:.72em;padding:.03em 0 0;margin:0 -.03em;background:url(../img/letters.webp) calc(var(--i)*24%) 40%/520% auto;-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.big i:nth-child(1){--i:0}.big i:nth-child(2){--i:1}.big i:nth-child(3){--i:2}.big i:nth-child(4){--i:3}.big i:nth-child(5){--i:4}
+.front i{filter:drop-shadow(0 .02em .09em rgba(0,0,0,.55))}
+.hero .h1{left:4vw;right:4vw;width:auto;top:51%;display:flex;justify-content:space-between;align-items:center}.hero .h1 p{width:min(21vw,280px)}.hero .h1 .bts{margin:0;grid-template-columns:150px}
+.hero .ht.h1{pointer-events:none}.ht{--hw:min(31vw,420px)}
+@media (min-width:1069px) and (hover:hover) and (prefers-reduced-motion:no-preference){.hero .h1>p,.hero .h1 .bts{animation:none}.big i{animation:up 1.5s cubic-bezier(.12,.8,.18,1) both;animation-delay:calc(var(--i)*70ms)}.front i{animation-name:down}@keyframes up{from{translate:0 38%;opacity:0}}@keyframes down{from{translate:0 -30%;opacity:0}}}
+/* η αίθουσα */
+.walk{background:#050607;color:#fff}.walk canvas{display:none}.wt{padding:var(--sec) var(--edge) 24px;text-align:center}.wt p{margin-top:12px;font-size:var(--fs-3);color:var(--mut)}.we{display:none}
+.wk{display:flex;gap:12px;overflow:auto hidden;scroll-snap-type:x mandatory;padding:0 var(--edge) var(--sec);scrollbar-width:none}.wk li{flex:0 0 min(64vw,300px);scroll-snap-align:center}.wk a{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-decoration:none}
+.wk img{grid-column:1/-1;width:100%;height:min(88vw,400px);object-fit:contain;object-position:50% 100%;padding:24px 14px 0;margin-bottom:12px;border-radius:6px;background:radial-gradient(80% 60% at 50% 42%,#343a42,#101317 78%)}
+.wn{font-weight:600}.wp{text-align:right}.wd{grid-column:1/-1;font-size:var(--fs-5);color:var(--mut)}
+.walk.w3 .sk-pin{height:100svh;overflow:hidden}.walk.w3 canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.w3 .wt{position:absolute;left:var(--edge);bottom:9vh;padding:0;text-align:left}.w3 .wt h2{font-size:min(9vw,128px);font-weight:800;line-height:.95}.w3 .wt p{color:#dfe3e7}
+.w3 .wk{display:block;overflow:visible;padding:0;position:absolute;inset:0;pointer-events:none}.w3 .wk li{transition:opacity .25s;position:absolute;left:0;top:0;width:190px;transform-origin:50% 0;visibility:hidden;will-change:transform}.w3 .wk img{display:none}.w3 .wk a{display:block;text-align:center;pointer-events:auto;font-size:15px;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.9)}.w3 .wn,.w3 .wp,.w3 .wd{display:block;text-align:center;color:#fff}.w3 .wd{font-size:12px;color:#d5dae0}
+.w3 .wk a::before{content:"";position:absolute;left:-20%;right:-20%;top:-300px;height:300px}.w3 .wk a:hover .wn{text-decoration:underline;text-underline-offset:.2em}
+.w3 .we{display:block;position:absolute;left:0;top:0;margin:0;white-space:nowrap;color:#10161d;font-weight:800;font-size:40px;letter-spacing:-.01em;pointer-events:none;will-change:transform}
+.mh.gone{display:none}
+/* τρεις πόρτες */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tri a{position:relative;display:block;height:min(76vh,680px);border-radius:6px;overflow:hidden;background:var(--c);text-decoration:none;color:#fff}.tri img{position:absolute;left:50%;bottom:0;height:88%;width:auto;max-width:none;translate:-50% 0;transition:scale .9s var(--ease);transform-origin:50% 100%}.tri li:nth-child(2) img{height:auto;width:78%;bottom:auto;top:50%;translate:-50% -56%}.tri li:nth-child(3) img{height:100%}.tri li:nth-child(3) a{background:#a9a7cf}
+.tri span{position:absolute;inset:auto 0 0;padding:90px 24px 22px;font-size:var(--fs-1);font-weight:800;background:linear-gradient(transparent,rgba(6,8,11,.78))}.tri a:hover img{scale:1.04}
+/* κεφάλαια γλυπτών */
+.ch{position:relative;height:min(100vh,980px);min-height:620px;overflow:clip;border-top:1px solid #16191e;background:radial-gradient(56% 60% at 50% 46%,#2b3037,#0b0d10 76%)}.ch a{position:absolute;inset:0;display:block;text-decoration:none}
+.cb{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.86;font-size:min(calc(118vw/var(--n)),30vh);color:#e9ecef;text-wrap:nowrap}.cb span{display:block;white-space:nowrap}
+.ch img{position:absolute;left:50%;top:50%;height:84%;width:auto;max-width:none;translate:-50% -50%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}.ch img.wide{height:auto;width:min(82vw,1180px)}
+.cd{position:absolute;inset:auto var(--edge) 26px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:var(--fs-4);text-shadow:0 1px 10px #000}.cd{display:grid;grid-template-columns:32% 1fr;gap:2px 24px;align-items:end}.cd span:first-child{grid-row:1}.cd span:nth-child(2){grid-row:2;color:var(--mut)}.cd strong{grid-area:1/2/3/3;text-align:right;font-size:var(--fs-3)}
+@media (max-width:900px){.hero .sk-pin{background:#010102}.kos,.kos-a{display:none}.kos-a{display:block;position:absolute;left:50%;top:15svh;height:min(50svh,96vw);width:auto!important;aspect-ratio:2000/1325;translate:-54.5% 0}.kos-a .ka{transform:none!important;opacity:1!important;-webkit-mask:linear-gradient(to top,transparent,#000 22%);mask:linear-gradient(to top,transparent,#000 22%)}
+.big span{left:var(--edge);right:var(--edge)}.big .b1{--f:33vw;font-size:33vw;top:calc(15svh - 11vw + min(4vw,24px))}.big .b2{font-size:25vw;top:calc(15svh + min(50svh,96vw) - 23vw)}.hero .h1{display:block;left:var(--edge);right:var(--edge);top:auto;bottom:26px;text-align:center}.hero .h1 p{width:auto;max-width:32ch}.hero .h1 .bts{grid-template-columns:1fr 1fr;margin:16px auto 0;width:100%;max-width:420px}.hero .h1 p{margin-inline:auto}
+.wt{padding-bottom:16px}.wk{padding-bottom:32px}.tri{gap:8px}.tri a{height:210px}.tri span{font-size:16px;padding:40px 10px 10px;text-align:center}.three{padding-top:16px}
+.ch{height:auto;min-height:0;aspect-ratio:4/5;max-height:84svh;width:100%}.cd{inset:auto 16px 14px;font-size:13px}.cd span:first-child{display:none}.cd strong{width:auto;font-size:15px}.ch img{height:78%}.ch img.wide{width:94vw}}
+.walk:not(.w3) .sk-pin{height:auto;min-height:0}
 /* ============================================================
    ΥΠΟΓΡΑΦΗ SELIDIO DESIGNS, v2 (29/12/2026): ίδια σε όλους τους ιστότοπους
    Μία γραμμή: Σχεδίαση ιστοτόπου, σήμα, όνομα | δικαιώματα και έτος. Φόντο, χρώμα και γράμματα τα παίρνει από το υποσέλιδο της σελίδας.
