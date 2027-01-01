@@ -46,6 +46,8 @@ function letters(dt,T){if(u>60)return;if(!LC.length||LC.k!==innerWidth){LT.forEa
 /* the goldfish of Two Realities (psari.js). It circles the boy slowly, in front of him and behind him, comes to the hand, and goes on */
 var PS=RED||!window.Psari?null:window.Psari(fc),F={st:0,hy:[],hp:[],q:[]},back=null;if(!PS)fc.hidden=true;
 function wrap(a){while(a>Math.PI)a-=6.283185;while(a<-Math.PI)a+=6.283185;return a}
+/* where the boy stands now, in pixels of the first screen */
+function statue(){var m=P[0].m.getBoundingClientRect(),b=pin.getBoundingClientRect();return{x:m.left+m.width/2-b.left,y:m.top+m.height/2-b.top,w:m.width*.62,h:m.height}}
 function fish(dt,T){if(!PS||!F.on)return;var w=innerWidth,h=innerHeight,pn=pinned(),go=pn?u<212:scrollY<h*.9,nb=on.offsetTop+on.offsetHeight,L=pn?Math.min(350,Math.max(160,w*.178)):Math.min(260,w*.34),cx=w/2,cy=pn?h*.53:h*.62,Rx=w*(pn?.41:.44),top=pn?K.lerp(nb+L*.40,L*.55,r(u,110,150)):nb+L*.5;
  if(pn&&cur>0&&F.st&&!F.out)F.out=true;
  if(!F.st||(F.out&&go)){F.st=1;F.out=false;F.x=w+L*.56;F.y=cy+h*.05;F.z=-60;F.a=3.35;F.w=0;F.p=0;F.v=.95;F.ph=0;F.am=.5;F.b=0;F.q=[];F.t0=T}
@@ -53,8 +55,13 @@ function fish(dt,T){if(!PS||!F.on)return;var w=innerWidth,h=innerHeight,pn=pinne
  // where to
  var hd=Math.cos(F.a),hz=-Math.sin(F.a),gx,gy,gz,cru=.36+.05*Math.sin(T*.21),hand=M.g>T&&T-F.t0>1.2,cl=w*.205+L*.62,near=1;
  if(!go){gx=-L*4;gy=F.y;gz=F.z;cru=.95}
- else if(hand){gx=Math.max(L*.3,Math.min(w-L*.3,M.gx+(F.x<M.gx?-1:1)*L*.38));gy=M.gy;gz=pn?190:80;if(pn&&back&&Math.abs(F.x-cx)<cl){gx=cx+(F.x<cx?-1:1)*(cl+L);gz=-160}var ex=gx-F.x,ey=gy-F.y,d0=Math.sqrt(ex*ex+ey*ey)/L;near=Math.max(0,Math.min(1,(d0-.12)/.95));cru=.07+.50*near+.80*Math.max(0,Math.min(1,(d0-.9)/2.4))}
+ else if(hand){gx=Math.max(L*.3,Math.min(w-L*.3,M.gx+(F.x<M.gx?-1:1)*L*.38));gy=M.gy;gz=pn?190:80;var ex=gx-F.x,ey=gy-F.y,d0=Math.sqrt(ex*ex+ey*ey)/L;near=Math.max(0,Math.min(1,(d0-.12)/.95));cru=.07+.50*near+.80*Math.max(0,Math.min(1,(d0-.9)/2.4))}
  else{var f=Math.atan2(F.z/(F.z>0?250:400),(F.x-cx)/Rx)+.62;gx=cx+Rx*Math.cos(f);gz=(pn?(Math.sin(f)>0?250:400):150)*Math.sin(f);gy=cy+h*.085*Math.sin(T*.19+.6)+h*.05*Math.sin(f*2.);}
+ // in front of the boy or behind him: free, every second round; called across, every third time; called onto him, always in front
+ var sb=statue(),hw=sb.w*.40,sx=F.x<sb.x?-1:1;
+ if(go&&hand){var tx=Math.abs(M.gx-sb.x)<hw?0:M.gx<sb.x?-1:1;if(tx!==F.tx){if(tx&&tx!==sx)F.bk=(F.lb=(F.lb||0)+1)%3===2;else if(!tx)F.bk=false;F.tx=tx}gz=F.bk?-170:(pn?190:80)}
+ else if(go){F.tx=9;if(pn)F.bk=F.z<-30;else{var nf=Math.sin(Math.atan2(F.z,(F.x-cx)/Rx));if(F.ls!==undefined&&F.ls!==sx&&Math.abs(F.x-cx)>w*.06){F.lp=(F.lp||0)+1;F.ls=sx}if(F.ls===undefined)F.ls=sx;F.bk=(F.lp||0)%4===2||(F.lp||0)%4===3;gy=F.bk?sb.y+sb.h*.20:Math.max(gy,sb.y+sb.h*.62+L*.3)}}
+ var clear=Math.abs(F.x-sb.x)>hw+L*.62||F.y-L*.46>sb.y+sb.h*.47;if(go&&back&&!F.bk&&!clear){if(pn)gx=sb.x+sx*(hw+L*.95);else gy=sb.y+sb.h*.47+L*.62}   // he comes out first, then he crosses in front
  gy=Math.max(top,Math.min(h-L*.42,gy));if(pn&&go&&!hand){var q1=r(u,34,58),q2=sm(r(u,95,145)),sd=sm(r(F.x/w,.28,.70));gy=K.lerp(K.lerp(gy,h*.70,q1),K.lerp(h*.655,Math.min(h*.44,h*.74-L*.95),sd),q2)}
  if(pn&&go&&u>40)F.y+=(gy-F.y)*(1-Math.exp(-dt*.55*r(u,40,90)));
  // turn like a body in water: slow to start, slow to stop
@@ -66,8 +73,8 @@ function fish(dt,T){if(!PS||!F.on)return;var w=innerWidth,h=innerHeight,pn=pinne
  // fins remember where the body was
  F.q.push([T,F.a,F.p]);while(F.q.length>2&&F.q[1][0]<T-1.05)F.q.shift();var j=F.q.length-1;for(var i=0;i<10;i++){var t=T-i/9*.95;while(j>0&&F.q[j][0]>t)j--;var A=F.q[j],C=F.q[Math.min(j+1,F.q.length-1)],k=C[0]>A[0]?Math.max(0,Math.min(1,(t-A[0])/(C[0]-A[0]))):0;F.hy[i]=A[1]+(C[1]-A[1])*k-F.a;F.hp[i]=A[2]+(C[2]-A[2])*k-F.p}
  // in front of the boy or behind him; it changes side only where the two do not touch
- var bk=pn&&F.z<-30;if(bk!==back&&(back===null||Math.abs(F.x-cx)>cl||!go)){back=bk;fc.style.zIndex=bk?0:2}
- PS.draw({x:F.x,y:F.y+Math.sin(T*.9)*L*.012,z:F.z,yaw:F.a+.035*F.am*Math.sin(F.ph+.6),pitch:F.p,roll:F.w*.10,L:L,ph:F.ph,amp:F.am,bend:F.b,T:T,jaw:.28+.28*Math.sin(T*1.9),gill:.5+.5*Math.sin(T*1.9-1.1),row:T*(1.7+1.2*(1-near)),hy:F.hy,hp:F.hp,fog:back?.16+.42*Math.min(1,-F.z/420):0,fc:[.13,.30,.38],cam:1500,dx:(M.x>0?M.x/w:.5)*.4,dy:u*.004});
+ clear=Math.abs(F.x-sb.x)>hw+L*.62||F.y-L*.46>sb.y+sb.h*.47;var bk=!!F.bk;if(bk!==back&&(back===null||clear||!go)){back=bk;fc.style.zIndex=bk?0:2}
+ PS.draw({x:F.x,y:F.y+Math.sin(T*.9)*L*.012,z:F.z,yaw:F.a+.035*F.am*Math.sin(F.ph+.6),pitch:F.p,roll:F.w*.10,L:L,ph:F.ph,amp:F.am,bend:F.b,T:T,jaw:.28+.28*Math.sin(T*1.9),gill:.5+.5*Math.sin(T*1.9-1.1),row:T*(1.7+1.2*(1-near)),hy:F.hy,hp:F.hp,fog:back?.16+.42*Math.max(0,Math.min(1,-F.z/420)):0,fc:[.13,.30,.38],cam:1500,dx:(M.x>0?M.x/w:.5)*.4,dy:u*.004});
  var g0=P[0].f.g;if(g0&&pn){var b=P[0].m.getBoundingClientRect(),s=back?0:Math.max(0,Math.min(1,F.z/200));g0.sd[0]=(F.x+F.z*.22-b.left)/b.height;g0.sd[1]=(F.y+F.z*.34-b.top)/b.height;g0.sd[2]=L/b.height*.62;g0.sd[3]+=(.42*s-g0.sd[3])*Math.min(1,dt*3);if(g0.sd[3]>.004)P[0].f.dirty=true}
  if(U)U.splat((F.x-Math.cos(F.a)*L*.9)/w,F.y/h,Math.cos(F.a)*F.v*L/h*.016,Math.sin(F.ph)*.004*F.am,.0016,0)}
 /* before anyone touches anything, one stroke of paint crosses the hair: it shows what the hand can do */

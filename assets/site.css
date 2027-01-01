@@ -196,7 +196,7 @@ html:not(.js-ok) .p1{padding-top:100svh}}
 .pen{height:auto;display:grid;grid-template-columns:1fr 1fr}.ke{aspect-ratio:4/5.4}.ke:first-child{grid-column:1/-1;aspect-ratio:1/1.05}.kp,.kt{bottom:0}.kp{bottom:52px;width:auto;height:calc(100% - 52px)}.kt{height:52px;padding:0 12px;font-size:13px;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;line-height:1.35}.kt b{font-size:14px}
 .pent{grid-template-columns:1fr 1fr;gap:20px 10px}.pent>:last-child{grid-column:1/-1}.pent>:last-child .ph{aspect-ratio:1.5}
 .ch{height:auto;min-height:0;padding:28px 20px 32px;text-align:center}.cb{padding:0;font-size:8.8vw}.ch .mf{position:relative;left:auto;bottom:auto;translate:none;height:min(66svh,calc(84vw/var(--ar)));margin:16px auto;max-width:100%}.ch .wide{height:auto;width:100%;margin:36px auto}.ch .lz{position:static;display:block}.ch .lz>div{width:auto}.ch .b .pc{margin:8px 0 10px}}
-@media (min-width:600px) and (max-width:900px){.on{font-size:13vw}.pent{grid-template-columns:repeat(5,1fr)}.pent>:last-child{grid-column:auto}.pent>:last-child .ph{aspect-ratio:1}}
+@media (min-width:600px) and (max-width:900px){h1.on{font-size:13vw}.pent{grid-template-columns:repeat(5,1fr)}.pent>:last-child{grid-column:auto}.pent>:last-child .ph{aspect-ratio:1}}
 
 b,strong{font-weight:600}
 .ot p{text-wrap:balance}
@@ -204,6 +204,43 @@ b,strong{font-weight:600}
 .ss-velos svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.75))}#contact{scroll-margin-top:56px}
 @media (max-width:900px){.cl .ci{display:none}.ct .cl{flex-flow:row wrap;gap:14px 28px}}
 #skini .sk-pin{touch-action:pan-y pinch-zoom}
+/* ═════════ υποσελίδες: όνομα πάνω, έργο κάτω ═════════ */
+.op2,.wsec{padding-top:64px;overflow:clip}.tl{padding:min(7vh,64px) var(--edge) min(5vh,44px);text-align:center}.dt{font-size:min(8.6vw,18vh);font-weight:800;line-height:.95;letter-spacing:-.04em}.tl p{margin:16px auto 0;max-width:46ch;font-size:var(--fs-3);color:var(--mut);text-wrap:balance}
+.op2 .pen{margin-top:0}
+/* γλυπτά στο ίδιο πάτωμα */
+.lu{--u:calc(86vw/(var(--t) + 62));display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*6.2);padding-bottom:64px;background:linear-gradient(transparent calc(100% - 90px),#15191f calc(100% - 89px),#0b0d10)}
+.lu li{width:calc(var(--w)*var(--u));position:relative}.lu a{display:block;text-decoration:none;position:relative}.lu img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.55))}
+.lu span{position:absolute;top:calc(100% + 14px);left:50%;translate:-50% 0;white-space:nowrap;font-size:var(--fs-5);color:var(--tx);opacity:0;transition:opacity .4s}.lu a:hover span,.lu a:focus-visible span{opacity:1}
+/* φώτα που ανάβουν ένα ένα */
+@media (prefers-reduced-motion:no-preference){.js [data-v=lit] img{opacity:.12;transition:opacity 1.6s cubic-bezier(.3,0,.2,1);transition-delay:calc(var(--d)*.13s)}.js [data-v=lit].in img{opacity:1}.js [data-v=lit] .wi::before{opacity:0;transition:opacity 2s calc(var(--d)*.13s)}.js [data-v=lit].in .wi::before{opacity:1}}
+/* τοίχος */
+.wsec{background:linear-gradient(#0b0d10,#191d23 30%,#191d23 84%,#0b0d10)}.wa2{--gp:72px;--u:calc((min(92vw,1560px) - var(--gp)*(var(--n) - 1))/var(--t));display:flex;justify-content:center;align-items:center;gap:var(--gp);padding:24px 0 72px}
+.wa2 li{width:calc(var(--w)*var(--u))}.wa2+.wa2{--u:calc((min(92vw,1560px) - var(--gp)*2)/212)}.wa2 a{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-decoration:none}.wi{grid-column:1/-1;position:relative;display:block;margin-bottom:20px}.wi img{display:block;width:100%;height:auto;position:relative;box-shadow:0 2px 3px rgba(0,0,0,.5),0 22px 38px rgba(0,0,0,.55)}
+.wi::before{content:"";position:absolute;inset:-26% -24% -18%;background:radial-gradient(50% 50% at 50% 42%,rgba(255,240,214,.17),transparent)}.wa2 .cs{grid-row:3;color:var(--mut)}
+/* φωτογραφία σε όλο το πλάτος */
+.ban{height:min(82vh,56vw);overflow:hidden}.ban img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+/* εικόνα και λόγια, μισή μισή οθόνη */
+.sl{display:grid;grid-template-columns:1fr 1fr;min-height:min(92vh,62vw);align-items:stretch}.sl .im{aspect-ratio:auto;border-radius:0;overflow:hidden;position:relative}.sl .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sl .tx{align-self:center;padding:48px clamp(28px,7vw,120px)}.sl .tx p{margin-top:18px;font-size:var(--fs-3);max-width:46ch}.sl.rv .im{order:2}
+/* μπλουζάκια στο χρώμα τους */
+.shp .kp{width:auto;left:-7%;right:-7%;top:0;aspect-ratio:auto;translate:none;display:grid;place-items:center}.shp .ke img{width:100%;height:auto;-webkit-mask:none;mask:none;filter:drop-shadow(0 18px 20px rgba(0,0,0,.28))}
+/* σκηνή έργου */
+.sg{height:100svh;min-height:620px;border-top:0}.sg .cb{padding-top:calc(64px + 2.5vh)}.sg .mf{bottom:3vh;height:min(calc(100svh - 64px - 5vh - min(8.6vw,18vh)),calc(44vw/var(--ar)))}.sg .wide{height:auto;bottom:30vh}.sg .lz .b{text-align:left}.sg .fm{margin:0}.wl2 .mf{bottom:7vh;height:min(calc(100svh - 64px - 12vh - min(8.6vw,18vh)),calc(40vw/var(--ar)))}.wl2 .mf img,.wl2 .mf canvas{box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.js .sg .mf:not(.nogl) img{opacity:0}.js .sg .mf{transition:opacity 1s}
+.inf .edge{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}.inf .sy{margin:0;font-size:var(--fs-3)}.inf .sy dl{font-size:15px}
+.phs .gl ul{display:block;columns:2;column-gap:12px;padding-inline:12px}.phs .gl li{break-inside:avoid;margin-bottom:12px}.nar{max-width:760px;margin-inline:auto}
+.wk .pd{padding-top:64px}.wk .pd .tl{padding-bottom:min(4vh,36px)}.kx1 button{background:var(--c)!important;padding:0!important;height:min(78vh,760px)}.kx1 img{width:auto!important;height:100%;margin-inline:auto;display:block;transform-origin:50% 100%;--g:112%;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(to top,#000 calc(var(--g) - 8%),transparent var(--g));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(to top,#000 calc(var(--g) - 8%),transparent var(--g));mask-composite:intersect}
+.kx1.w img{--g:var(--k);transition:--g 3.6s .3s cubic-bezier(.35,0,.2,1)}.kx1.w.in img{--g:112%}
+/* επικοινωνία */
+.cop{background:radial-gradient(42% 60% at 27% 66%,color-mix(in srgb,var(--c1) 42%,var(--c0)),color-mix(in srgb,var(--c0) 72%,#0b0d10) 56%,#0b0d10 96%)}.cop>.edge{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;padding-bottom:var(--sec)}.cf{height:min(66vh,620px)!important;min-height:0!important;background:none;border:0;overflow:visible}.cf .mf{bottom:0!important;height:100%!important}.cop .cl{flex-flow:row wrap;gap:14px 32px;margin-top:24px}
+@media (max-width:900px){.op2,.wsec{padding-top:56px}.tl{padding:20px var(--edge) 22px}.dt{font-size:8.8vw}.tl p{margin-top:8px}
+.lu{--u:.86vw;flex-wrap:wrap;gap:22px 5vw;padding:0 16px 26px;background:none}.lu span{position:static;display:block;translate:none;opacity:1;text-align:center;font-size:13px;margin-top:6px;white-space:normal}.lu li{min-width:58px;display:grid;justify-items:center}.lu img{width:calc(var(--w)*var(--u))}
+.wa2,.wa2+.wa2{--u:.94vw;--gp:0px;flex-wrap:wrap;gap:30px 5vw;padding:10px 0 34px}.wa2 a{grid-template-columns:1fr}.wa2 .cs{grid-row:auto}.wi{margin-bottom:10px}
+.ban{height:62vw}.sl{display:block;min-height:0}.sl .im{height:74vw}.sl .tx{padding:22px var(--edge) 34px}.sl .tx p{margin-top:10px}
+.shp .kp{bottom:52px;height:auto;left:5%;right:5%}.sg{height:auto;min-height:0;padding-top:72px}.sg .cb{padding-top:0}.sg .mf,.wl2 .mf{bottom:auto;height:min(58svh,calc(84vw/var(--ar)))}.sg .wide{height:auto}.sg .lz .b{text-align:center}.sg .add{width:auto}
+.inf .edge{grid-template-columns:minmax(0,1fr);gap:24px}.phs .gl{margin-inline:0}.phs .gl ul{display:flex;padding:0}.phs .gl li{margin:0}.wk .pd{padding-top:56px}.kx1 button{height:100%!important}.kx1 img{object-fit:contain}
+.cop>.edge{display:block;padding-bottom:var(--sec)}.cf{height:auto!important;padding:0}.cf .mf{height:44svh!important;margin:0 auto 16px!important}}
+@media (max-width:900px){.sl{padding-top:10px}}
+.sg .lz>div{pointer-events:auto}
 /* ============================================================
    ΥΠΟΓΡΑΦΗ SELIDIO DESIGNS, v2 (29/12/2026): ίδια σε όλους τους ιστότοπους
    Μία γραμμή: Σχεδίαση ιστοτόπου, σήμα, όνομα | δικαιώματα και έτος. Φόντο, χρώμα και γράμματα τα παίρνει από το υποσέλιδο της σελίδας.

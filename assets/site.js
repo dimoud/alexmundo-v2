@@ -23,6 +23,8 @@ if(fm){var sl=fm.dataset.product,p=P[sl],pick=function(){return $$("fieldset",fm
   var b=$(".bar")||D.body.appendChild(D.createElement("div"));b.className="bar";b.setAttribute("role","status");b.innerHTML='<span>Added to cart</span><a class="bt" href="'+UP+'cart-page">View cart</a>';clearTimeout(b.t);b.t=setTimeout(function(){b.remove()},6000)})}
 var ds=$(".ds");if(ds){var fit=function(){ds.style.setProperty("--dt",Math.min(96,innerHeight-ds.offsetHeight-24)+"px")};fit();addEventListener("resize",fit);addEventListener("load",fit);ds.addEventListener("toggle",fit,true)}
 $$(".gl button").forEach(function(b){b.addEventListener("click",function(){var d=D.createElement("dialog");d.className="lb";d.innerHTML='<img src="'+b.dataset.full+'" alt="'+esc($("img",b).alt)+'"><button type="button" aria-label="Close">×</button>';D.body.appendChild(d);d.addEventListener("click",function(){d.close()});d.addEventListener("close",function(){d.remove()});d.showModal()})});
+/* the heads open their worlds when they are seen (the first page does it by itself) */
+if(!$("#skini")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)$$(".pen:not(.shp),.kx1").forEach(function(k){k.classList.add("w");new IntersectionObserver(function(e,o){if(e[0].isIntersecting){k.classList.add("in");o.disconnect()}},{threshold:.3}).observe(k)});
 /* store filter */
 $$("[data-f]").forEach(function(b){b.addEventListener("click",function(){$$("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$$("[data-g]").forEach(function(c){c.hidden=!!b.dataset.f&&c.dataset.g!==b.dataset.f})})});
 /* header and menu */

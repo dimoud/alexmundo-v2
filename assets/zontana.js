@@ -22,18 +22,18 @@ Figure.prototype={
 W.Zontana={Figure:Figure,spring:sp,desk:DESK,red:RED};
 if(!B||!W.WebGL2RenderingContext){[].slice.call(D.querySelectorAll(".mf")).forEach(function(e){e.classList.add("nogl")});return}
 /* figures outside the opening scene */
-var L=[].slice.call(D.querySelectorAll(".ch .mf,.er1 .mf")).map(function(e){var ch=e.closest(".ch"),f=new Figure(e,ch&&!RED?0:1);f.ch=ch;f.box=ch||e.closest(".er1");return f}),run=false,last=0,vh=innerHeight;
+var L=[].slice.call(D.querySelectorAll(".ch .mf,.er1 .mf")).map(function(e){var ch=e.closest(".ch"),f=new Figure(e,ch&&!RED?0:1);f.ch=ch;f.sg=!!ch&&ch.classList.contains("sg");f.box=ch||e.closest(".er1");return f}),run=false,last=0,vh=innerHeight;
 function wake(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
-function loop(t){var dt=Math.min(.05,Math.max(.001,(t-last)/1000)),m=false;last=t;L.forEach(function(f){if(f.play!=null){f.play=Math.min(1,f.play+dt/5);f.set(f.play*f.play*(3-2*f.play));if(f.play<1)m=true;else f.play=null}if(f.want!=null){var d=f.want-f.k;if(Math.abs(d)>.0008){f.set(f.k+d*(1-Math.exp(-dt/.30)));m=true}else if(d){f.set(f.want)}}if(f.step(dt))m=true});if(m)requestAnimationFrame(loop);else run=false}
+function loop(t){var dt=Math.min(.05,Math.max(.001,(t-last)/1000)),m=false;last=t;L.forEach(function(f){if(f.play!=null){f.play=Math.min(1,f.play+dt/5);var pl=Math.max(0,f.play);f.set(pl*pl*(3-2*pl));if(f.play<1)m=true;else f.play=null}if(f.want!=null){var d=f.want-f.k;if(Math.abs(d)>.0008){f.set(f.k+d*(1-Math.exp(-dt/.30)));m=true}else if(d){f.set(f.want)}}if(f.step(dt))m=true});if(m)requestAnimationFrame(loop);else run=false}
 L.forEach(function(f){
  if(f.ch){/* sculpture page: each chapter takes its colour while it crosses the screen */
-  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)f.ensure(function(){prog(f);wake()});else f.release()},{rootMargin:"70% 0px"}).observe(f.box);
-  if(!DESK&&!RED)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting&&!f.done){f.done=true;f.play=0;wake()}},{threshold:.45}).observe(f.el)}
+  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)f.ensure(function(){if(f.sg&&!RED&&!f.done){f.done=true;f.play=-.16}prog(f);wake()});else f.release()},{rootMargin:"70% 0px"}).observe(f.box);
+  if(!DESK&&!RED&&!f.sg)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting&&!f.done){f.done=true;f.play=0;wake()}},{threshold:.45}).observe(f.el)}
  if(!DESK&&!f.ch)return;
  f.box.addEventListener("pointerenter",function(){if(!f.ch){clearTimeout(f.bye);f.ensure(wake)}});
  f.box.addEventListener("pointermove",function(e){var r=f.el.getBoundingClientRect();f.hand((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,f.ch?.085:0);wake()},{passive:true});
  f.box.addEventListener("pointerleave",function(){f.away();wake();if(!f.ch)f.bye=setTimeout(function(){f.release()},1400)})});
-function prog(f){if(!f.ch||RED||!DESK)return;var r=f.ch.getBoundingClientRect();f.want=Math.max(0,Math.min(1,(vh*.62-r.top)/(vh*.86)))}
+function prog(f){if(!f.ch||f.sg||RED||!DESK)return;var r=f.ch.getBoundingClientRect();f.want=Math.max(0,Math.min(1,(vh*.62-r.top)/(vh*.86)))}
 if(DESK)addEventListener("scroll",function(){var w=false;L.forEach(function(f){if(f.ch&&f.g){prog(f);w=true}});if(w)wake()},{passive:true});
 addEventListener("resize",function(){vh=innerHeight;L.forEach(function(f){f.dirty=true});wake()});
 })(window);
