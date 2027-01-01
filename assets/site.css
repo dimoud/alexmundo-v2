@@ -202,9 +202,8 @@ b,strong{font-weight:600}
 .ot p{text-wrap:balance}
 .pz{position:absolute;z-index:5;right:var(--el);top:22px;min-height:44px;display:none;align-items:center;color:#fff;font-size:15px;font-weight:600;text-underline-offset:.25em;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}.sk-kylisi .pz{display:flex}.pz.fan{opacity:1;visibility:visible}
 .ss-velos svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.75))}#contact{scroll-margin-top:56px}
-/* phone: a flick stops at every act, by the browser itself */
-@media (prefers-reduced-motion:no-preference) and (max-width:1068px),(prefers-reduced-motion:no-preference) and (hover:none){html:has(.home){scroll-snap-type:y proximity}.home .pra:not(.p1),.home .our{scroll-snap-align:start;scroll-snap-stop:always}.home #skini{scroll-snap-align:start}.home .p1 .lx{scroll-snap-align:center;scroll-snap-stop:always}}
 @media (max-width:900px){.cl .ci{display:none}.ct .cl{flex-flow:row wrap;gap:14px 28px}}
+#skini .sk-pin{touch-action:pan-y pinch-zoom}
 /* ============================================================
    ΥΠΟΓΡΑΦΗ SELIDIO DESIGNS, v2 (29/12/2026): ίδια σε όλους τους ιστότοπους
    Μία γραμμή: Σχεδίαση ιστοτόπου, σήμα, όνομα | δικαιώματα και έτος. Φόντο, χρώμα και γράμματα τα παίρνει από το υποσέλιδο της σελίδας.
