@@ -9,7 +9,7 @@
  * Μειωμένη κίνηση: p = telos αμέσως. telos = το καρέ που διαβάζεται μόνο του. */
 (function (W, D) {
   'use strict';
-  var OMEGA = 5.5, REDUCED = W.matchMedia('(prefers-reduced-motion: reduce)');
+  var OMEGA = 4.2, REDUCED = W.matchMedia('(prefers-reduced-motion: reduce)');
   var DESK = W.matchMedia('(min-width: 1069px) and (hover: hover) and (pointer: fine)');
   var skines = [], vh = W.innerHeight, zitithike = false;
 
