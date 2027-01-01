@@ -68,7 +68,7 @@
       dose(s, 0);
       s.io = new W.IntersectionObserver(function (es) {
         if (es.some(function (e) { return e.isIntersecting; })) { s.io.disconnect(); s.io = null; paixe(s); }
-      }, { threshold: .35 });
+      }, { threshold: s.o.katofli });
       s.io.observe(s.el.querySelector('.sk-pin') || s.el);
     }
   }
@@ -77,7 +77,7 @@
   function skini(el, o) {
     if (!el || !o || typeof o.grapse !== 'function') return null;
     var s = { el: el, cur: 0, v: 0, t: 0, last: -1, mode: '', mesa: null, top: 0, h: 0,
-      o: { grapse: o.grapse, telos: o.telos == null ? 1 : o.telos, diarkeia: o.diarkeia || 2600 } };
+      o: { grapse: o.grapse, telos: o.telos == null ? 1 : o.telos, diarkeia: o.diarkeia || 2600, katofli: o.katofli || .35 } };
     skines.push(s); mode(s); metra(); zitise();
     return s;
   }
