@@ -56,10 +56,10 @@ var PS=RED||!window.Psari?null:window.Psari(fc),F={st:0,hy:[],hp:[],q:[]},back=n
 function wrap(a){while(a>Math.PI)a-=6.283185;while(a<-Math.PI)a+=6.283185;return a}
 function fish(dt,T){if(!PS||!F.on)return;var w=innerWidth,h=innerHeight,pn=pinned(),go=pn?u<212:scrollY<h*.9,nb=on.offsetTop+on.offsetHeight,L=pn?Math.min(350,Math.max(160,w*.178)):Math.min(260,w*.34),cx=w/2,cy=pn?h*.53:h*.62,Rx=w*(pn?.41:.44),top=pn?K.lerp(nb+L*.40,L*.55,r(u,110,150)):nb+L*.5;
  if(pn&&cur>0&&F.st&&!F.out)F.out=true;
- if(!F.st||(F.out&&go)){F.st=1;F.out=false;F.x=w+L*1.7;F.y=cy+h*.05;F.z=-60;F.a=3.35;F.w=0;F.p=0;F.v=.5;F.ph=0;F.am=.5;F.b=0;F.q=[];F.t0=T}
+ if(!F.st||(F.out&&go)){F.st=1;F.out=false;F.x=w+L*.56;F.y=cy+h*.05;F.z=-60;F.a=3.35;F.w=0;F.p=0;F.v=.95;F.ph=0;F.am=.5;F.b=0;F.q=[];F.t0=T}
  if(F.out){PS.draw({hide:1,T:T,dx:M.x/w,dy:u*.01});return}
  // where to
- var hd=Math.cos(F.a),hz=-Math.sin(F.a),gx,gy,gz,cru=.36+.05*Math.sin(T*.21),hand=M.x>0&&T-M.t<4.5&&T-F.t0>5,cl=w*.205+L*.62,near=1;
+ var hd=Math.cos(F.a),hz=-Math.sin(F.a),gx,gy,gz,cru=.36+.05*Math.sin(T*.21),hand=M.x>0&&T-M.t<4.5&&T-F.t0>3,cl=w*.205+L*.62,near=1;
  if(!go){gx=-L*4;gy=F.y;gz=F.z;cru=.95}
  else if(hand){gx=M.x+(F.x<M.x?-1:1)*L*.25;gy=M.y;gz=pn?190:80;if(pn&&back&&Math.abs(F.x-cx)<cl){gx=cx+(F.x<cx?-1:1)*(cl+L);gz=-160}var ex=gx-F.x,ey=gy-F.y,d0=Math.sqrt(ex*ex+ey*ey)/L;near=Math.max(0,Math.min(1,(d0-.55)/1.6));cru=.07+.55*near}
  else{var f=Math.atan2(F.z/(F.z>0?250:400),(F.x-cx)/Rx)+.62;gx=cx+Rx*Math.cos(f);gz=(pn?(Math.sin(f)>0?250:400):150)*Math.sin(f);gy=cy+h*.085*Math.sin(T*.19+.6)+h*.05*Math.sin(f*2.);}
@@ -103,7 +103,7 @@ addEventListener("resize",xana);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(xan
  f.then(function(){geo="";LC=[];if(pinned())grapse(K.range(scrollY,S.offsetTop,S.offsetTop+S.offsetHeight-innerHeight));requestAnimationFrame(function(){requestAnimationFrame(function(){S.classList.add("in")})});
   var a=U?U.ready:Promise.resolve(),b=RED?Promise.resolve():new Promise(function(y){P[0].f.ensure(function(){kick();y()});setTimeout(y,6000)});
   a.then(function(){kick();return w(250)}).then(function(){S.classList.add("in2");kick()});
-  Promise.all([a,b,w(500)]).then(function(){S.classList.add("in3");kick();return w(900)}).then(function(){S.classList.add("in4");F.on=1;kick()})})})();
+  Promise.all([a,b,w(500)]).then(function(){S.classList.add("in3");F.on=1;kick();return w(900)}).then(function(){S.classList.add("in4");kick()})})})();
 /* ───────── Stir the sky: the whole painting, liquid, and back to itself */
 (function(){var o=D.getElementById("our"),c=o&&o.querySelector("canvas");if(!c||RED||!B)return;var X=null,v=false,rn=false,l=0,q=null,y0=scrollY;
  new IntersectionObserver(function(e){v=e[e.length-1].isIntersecting;if(v&&!X&&!c.dead){X=B.ygri(c,{img:SM(c.dataset.img),full:1,rl:.30,am:.22,sim:128});if(!X){c.dead=1;return}X.ready.then(function(){o.classList.add("gl");go()})}go()},{rootMargin:"15% 0px"}).observe(o);
