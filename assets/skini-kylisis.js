@@ -38,7 +38,9 @@
       if (!mesa) { s.cur = stoxos; s.v = 0; s.t = 0; dose(s, stoxos); return; }
       var dt = s.t ? Math.min(.05, (now - s.t) / 1000) : 1 / 60;
       var d = s.cur - stoxos, q = (s.v + OMEGA * d) * dt, e = Math.exp(-OMEGA * dt);   // συνεχής ταχύτητα, χωρίς υπέρβαση
+      var pr = s.cur, vp = s.v;
       s.cur = clamp(stoxos + (d + q) * e, 0, 1); s.v = (s.v - OMEGA * q) * e;
+      if (s.o.rythmos) { var vm = Math.min(s.o.rythmos, Math.max(0, vp) + s.o.rythmos * dt / .4); if (s.cur - pr > vm * dt) { s.cur = pr + vm * dt; s.v = vm; } }   // προς τα εμπρός μόνο
       if (Math.abs(stoxos - s.cur) < .0004 && Math.abs(s.v) < .002) { s.cur = stoxos; s.v = 0; s.t = 0; } else { s.t = now; xana = true; }
       dose(s, s.cur);
     });
@@ -77,7 +79,7 @@
   function skini(el, o) {
     if (!el || !o || typeof o.grapse !== 'function') return null;
     var s = { el: el, cur: 0, v: 0, t: 0, last: -1, mode: '', mesa: null, top: 0, h: 0,
-      o: { grapse: o.grapse, telos: o.telos == null ? 1 : o.telos, diarkeia: o.diarkeia || 2600, katofli: o.katofli || .35 } };
+      o: { grapse: o.grapse, telos: o.telos == null ? 1 : o.telos, diarkeia: o.diarkeia || 2600, katofli: o.katofli || .35, rythmos: o.rythmos || 0 } };
     skines.push(s); mode(s); metra(); zitise();
     return s;
   }

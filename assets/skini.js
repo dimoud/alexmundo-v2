@@ -6,7 +6,7 @@
 var D=document,K=window.SkiniKylisis,B=window.Bogia,Z=window.Zontana,S=D.getElementById("skini");if(!K||!S||!Z)return;
 D.documentElement.classList.add("js-ok");
 var SM=function(u){return innerWidth<900?u.replace(".webp","-800.webp"):u},$=function(s,r){return(r||S).querySelector(s)},$$=function(s,r){return[].slice.call((r||S).querySelectorAll(s))},r=K.range,eo=K.easeOut,sm=K.smooth,sp=Z.spring,RED=Z.red,DESK=Z.desk,CY=225,END=920;
-var pin=$(".sk-pin"),on=$(".on"),LT=$$(".on i"),eis=$(".eis"),ve=$(".ss-velos"),yg=$(".yg"),fc=$(".psari");
+var pin=$(".sk-pin"),on=$(".on"),LT=$$(".on i"),eis=$(".eis"),ve=$(".ss-velos"),pz=$(".pz"),yg=$(".yg"),fc=$(".psari");
 function gr(l){return $$(".ln",l).reduce(function(a,s){var t=s.textContent;s.textContent="";Array.from(t).forEach(function(x){var g=D.createElement("span");g.className="gr";g.textContent=x;s.appendChild(g);a.push(g)});return a},[])}
 var P=$$(".pra").map(function(e,i){var l=$(".lx",e);return{e:e,l:l,m:$(".mf",e),z:$(".lz",e),zn:e.dataset.z.split(",").map(Number),tone:JSON.parse(e.dataset.tone),gr:gr(l),f:new Z.Figure($(".mf",e),0),i:i}});
 if(RED)P.forEach(function(p){p.f.k=1});
@@ -23,16 +23,26 @@ function act(p,show,inn,s,pr,near,dn){op(p.e,show);if(show<=0)return;var a=sm(r(
  lexi(p.gr,inn,0);op(p.z,eo(r(s,.7,1)));p.f.set(pr)}
 var clean=true;
 function still(){if(clean)return;clean=true;geo="";P.forEach(function(p){[p.e,p.m,p.l,p.z].concat(p.gr).forEach(function(e){["transform","opacity","visibility"].forEach(function(k){e.style[k]=""})})});LT.concat(eis,ve).forEach(function(e){["transform","opacity","visibility"].forEach(function(k){e.style[k]=""})});if(KY)KY(0)}
-function grapse(t){if(!pinned())return still();clean=false;metra();u=t*END;var ex=r(u,22,52);op(eis,1-ex);eis.style.transform="translate3d(0,"+(-ex*6).toFixed(2)+"svh,0)";op(on,1-r(u,50,58));ve.classList.toggle("off",u>20);
+function grapse(t){if(!pinned())return still();clean=false;metra();u=t*END;var ex=r(u,22,52);op(eis,1-ex);eis.style.transform="translate3d(0,"+(-ex*6).toFixed(2)+"svh,0)";op(on,1-r(u,50,58));eidan();
  var n=P.length,c=0,w=-1,i;for(i=0;i<n-1;i++){if(u>=CY*i+267)c=i+1;var k=r(u,CY*i+232,CY*i+302);if(k>0&&k<1)w=i}
  cur=c;P.forEach(function(p,i){var q=u-CY*i,ok=KY&&KY.ok(),sh=ok?+(i===c):(i===0?1:sm(r(u,CY*(i-1)+250,CY*(i-1)+284)))*(i===n-1?1:1-sm(r(u,CY*i+250,CY*i+284)));
   act(p,sh,r(q,i?52:50,i?84:80),r(q,90,145),r(q,148,225),r(q,120,290),sm(r(u,24,54)));
   if(Math.abs(i-c)<2)p.f.ensure(kick);else p.f.release()});
  if(KY){if(w<0)KY(0);else KY(r(u,CY*w+232,CY*w+302),P[w+1].tone)}kick()}
-K.skini(S,{telos:1,grapse:grapse});
+K.skini(S,{telos:1,grapse:grapse,rythmos:95/END});
+/* Nobody misses an act. Scrolling, however fast, rests at the end of each act until the sculpture has its colours and has been seen for a moment;
+ * then it is free, for good. The scrollbar, the End key and every link pass at once. Once seen, it never holds again in this visit. */
+var GT=P.map(function(p,i){return CY*i+(i<P.length-1?228:232)}),SE=GT.map(function(){return 0}),su=function(){return(scrollY-S.offsetTop)/Math.max(1,S.offsetHeight-innerHeight)*END},tm=0;
+try{(sessionStorage.getItem("am-acts")||"").split("").forEach(function(c,i){if(c==="1"&&i<SE.length)SE[i]=1})}catch(e){}
+function pyles(){for(var i=0;i<GT.length;i++)if(!SE[i]&&u>=GT[i]-3)return i;return-1}
+function velos(){var n=su(),at=u<=20;GT.forEach(function(g,i){if(SE[i]&&Math.abs(u-g)<9&&Math.abs(n-g)<9)at=true});ve.classList.toggle("off",!at);pz.classList.toggle("fan",pinned()&&u>40&&u<END-4)}
+function eidan(){velos();if(!tm&&pyles()>=0)tm=setTimeout(function(){tm=0;var i=pyles();if(i<0)return;for(var k=0;k<=i;k++)SE[k]=1;try{sessionStorage.setItem("am-acts",SE.join(""))}catch(e){}velos()},900)}
+function krata(d){if(!pinned()||RED||d<=0)return null;var n=su(),i=0;while(i<GT.length&&SE[i])i++;if(i===GT.length||n<0||n>GT[i]+2)return null;var h=S.offsetHeight-innerHeight;return Math.min(scrollY+d,S.offsetTop+h*GT[i]/END)}
+addEventListener("wheel",function(e){if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var y=krata(e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1));if(y===null||!e.cancelable)return;e.preventDefault();scrollTo({top:y,behavior:"instant"})},{passive:false});
+addEventListener("keydown",function(e){if(e.target!==D.body||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return;var y=krata(e.key===" "||e.key==="PageDown"?innerHeight*.9:0);if(y===null)return;e.preventDefault();scrollTo({top:y,behavior:"instant"})});
 /* phone and still version: one under the other */
 if(!DESK||RED)P.forEach(function(p){new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)p.f.ensure(kick);else p.f.release()},{rootMargin:"60% 0px"}).observe(p.m);
- if(!RED)new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting&&!p.done){p.done=true;p.play=p.i?0:-.28;kick()}},{threshold:.5}).observe(p.m)});
+ if(!RED)new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting&&!p.done){p.done=true;p.play=p.i?0:-.12;kick()}},{threshold:.5}).observe(p.m)});
 /* ───────── the loop: paint, fish, letters, the figure under the hand */
 var lag=0,run=false,last=0,vis=false,ms=16,M={x:-1,y:-1,vx:0,vy:0,t:-9,l:0},sy=scrollY,sv=0;
 function kick(){if(!run&&vis&&!D.hidden){run=true;last=performance.now();requestAnimationFrame(loop)}}
@@ -77,7 +87,7 @@ function loop(t){run=false;if(!vis||D.hidden)return;var raw=t-last,dt=Math.min(.
   if(Math.abs(sv)>.1){var q=Math.max(-1,Math.min(1,sv*.22));U.splat(.22,.55,0,-q*.06,.04,0);U.splat(.78,.45,0,-q*.06,.04,0)}
   U.frame(dt,raw)}
  letters(dt,T);fish(dt,T);auto(dt);
- var more=false,aw=P[cur].f;if(DESK&&!RED&&aw.g&&T-M.t>2.2&&(au>1||cur)){aw.t.ls=.7;aw.t.lx=aw.g.asp*(.5+.62*Math.sin(T*.26));aw.t.ly=.22+.16*Math.cos(T*.19);aw.t.tx=.012*Math.sin(T*.24);aw.t.ty=.005*Math.cos(T*.19)}P.forEach(function(p){if(p.play!=null){p.play=Math.min(1,p.play+dt/5.5);p.f.set(sm(Math.max(0,p.play)));if(p.play>=1)p.play=null;more=true}if(p.f.step(dt))more=true});
+ var more=false,aw=P[cur].f;if(DESK&&!RED&&aw.g&&T-M.t>2.2&&(au>1||cur)){aw.t.ls=.7;aw.t.lx=aw.g.asp*(.5+.62*Math.sin(T*.26));aw.t.ly=.22+.16*Math.cos(T*.19);aw.t.tx=.012*Math.sin(T*.24);aw.t.ty=.005*Math.cos(T*.19)}P.forEach(function(p){if(p.play!=null){p.play=Math.min(1,p.play+dt/4);p.f.set(sm(Math.max(0,p.play)));if(p.play>=1)p.play=null;more=true}if(p.f.step(dt))more=true});
  if(raw>27&&raw<160){if(++lag>20){lag=0;P.forEach(function(p){if(p.f.g&&p.f.g.q>.5){p.f.g.q*=.8;p.f.dirty=true}});if(PS&&PS.q>.6)PS.q*=.85}}else if(lag)lag-=.5;
  if(U||more||u<66)kick()}
 new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;kick()}).observe(pin);D.addEventListener("visibilitychange",kick);
@@ -85,7 +95,7 @@ function hand(e){if(e.type==="pointermove"&&e.clientX===M.cx&&e.clientY===M.cy)r
  M.x=x;M.y=yy-(pinned()?0:b.top);M.t=n;M.l=1;
  P.forEach(function(p){if(!p.f.g||pinned()&&p.i!==cur)return;var m=p.m.getBoundingClientRect();if(yy<m.top-60||yy>m.bottom+60)return;p.f.hand((x-m.left)/m.width,(yy-m.top)/m.height,.095)});kick()}
 if(!RED){pin.addEventListener("pointermove",hand,{passive:true});pin.addEventListener("pointerdown",hand,{passive:true});pin.addEventListener("pointerleave",function(){P.forEach(function(p){p.f.away()});kick()})}
-ve.addEventListener("click",function(){var h=S.offsetHeight-innerHeight;scrollTo({top:S.offsetTop+h*228/END,behavior:RED?"auto":"smooth"})});
+ve.addEventListener("click",function(){var h=S.offsetHeight-innerHeight,n=su(),g=GT.filter(function(x){return x>n+12})[0];scrollTo({top:g?S.offsetTop+h*g/END:S.offsetTop+S.offsetHeight,behavior:RED?"auto":"smooth"})});
 function xana(){geo="";LC=[];P.forEach(function(p){p.f.dirty=true});requestAnimationFrame(function(){if(pinned())grapse(u/END);kick()})}
 addEventListener("resize",xana);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(xana);
 /* ───────── opening: nothing is shown before it is ready, then one thing after the other, once */
