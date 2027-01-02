@@ -1,54 +1,67 @@
 (function(){"use strict";
-var C=window.SITE_CONFIG||{},P=window.PRODUCTS||{},D=document,UP=D.body.dataset.up;
-var $=function(s,r){return(r||D).querySelector(s)},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
-var gbp=function(v){return"£"+(v%1?v.toFixed(2):String(v)).replace(/\B(?=(\d{3})+(?!\d))/g,",")},esc=function(t){var d=D.createElement("div");d.textContent=t;return d.innerHTML.replace(/"/g,"&quot;")};
-/* cart, kept only in this browser */
-var KEY="am2-cart",mem=[];
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(function(x){return x&&P[x.s]&&P[x.s].st})}catch(e){return mem}}
-function save(c){mem=c;try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}draw()}
-function unit(x){var p=P[x.s],v=p.v.filter(function(v){return v[0].every(function(i){return x.o.indexOf(i)>-1})})[0];return v?v[1]:p.p}
-function label(x){return P[x.s].o.map(function(o){var q=o.s.filter(function(k){return x.o.indexOf(k[0])>-1})[0];return q?q[1]:""}).filter(Boolean).join(", ")}
-function total(){return load().reduce(function(a,x){return a+unit(x)*x.q},0)}
-function draw(){var c=load(),n=c.reduce(function(a,x){return a+x.q},0);$$("[data-count]").forEach(function(e){e.textContent=n;e.hidden=!n});
- var g=$("[data-cart]");if(!g)return;g.hidden=!n;$("[data-empty]").hidden=!!n;$("[data-total]").textContent=gbp(total());
- $(".ls",g).innerHTML=c.map(function(x,i){var p=P[x.s];return'<li class="it" data-i="'+i+'"><img src="'+UP+p.i+'" alt="" width="84" height="105"><a href="'+UP+"product-page/"+x.s+'">'+esc(p.n)+"</a><strong>"+gbp(unit(x)*x.q)+"</strong><small>"+esc([p.k,label(x)].filter(Boolean).join(", "))+'</small><div class="q"><button type="button" data-q="-1" aria-label="One less">–</button><span>'+x.q+'</span><button type="button" data-q="1" aria-label="One more">+</button><button type="button" class="rm">Remove</button></div></li>'}).join("")}
-D.addEventListener("click",function(e){var b=e.target.closest(".it button");if(!b)return;var c=load(),i=+b.closest(".it").dataset.i;if(b.dataset.q)c[i].q=Math.max(1,Math.min(99,c[i].q+ +b.dataset.q));else c.splice(i,1);save(c)});
-/* product */
-var fm=$("[data-product]");
-if(fm){var sl=fm.dataset.product,p=P[sl],pick=function(){return $$("fieldset",fm).map(function(f){var r=$("input:checked",f);return r?+r.value:0})};
- fm.addEventListener("change",function(e){$(".er",e.target.closest("fieldset")).textContent="";var o=pick().filter(Boolean);$("[data-price]").textContent=gbp(unit({s:sl,o:o}));var z=$$(".sz");if(z.length>1&&z.some(function(g){return g.dataset.k===e.target.value}))z.forEach(function(g){g.toggleAttribute("hidden",g.dataset.k!==e.target.value)});
-  p.o.forEach(function(q){q.s.forEach(function(x){if(String(x[0])===e.target.value&&x[2]!=null&&p.k==="T-shirt"){var li=$$(".gl li")[x[2]];if(li)li.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})}})})});
- $(".add",fm).addEventListener("click",function(){var o=pick(),bad=null;$$("fieldset",fm).forEach(function(f,i){if(!o[i]){$(".er",f).textContent="Please choose a "+$("legend",f).textContent.toLowerCase()+".";bad=bad||f}});if(bad){$("input",bad).focus();return}
-  var c=load(),h=c.filter(function(x){return x.s===sl&&x.o.join()===o.join()})[0];if(h)h.q=Math.min(99,h.q+1);else c.push({s:sl,o:o,q:1});save(c);
-  var b=$(".bar")||D.body.appendChild(D.createElement("div"));b.className="bar";b.setAttribute("role","status");b.innerHTML='<span>Added to cart</span><a class="bt" href="'+UP+'cart-page">View cart</a>';clearTimeout(b.t);b.t=setTimeout(function(){b.remove()},6000)})}
-var ds=$(".ds");if(ds){var fit=function(){ds.style.setProperty("--dt",Math.min(96,innerHeight-ds.offsetHeight-24)+"px")};fit();addEventListener("resize",fit);addEventListener("load",fit);ds.addEventListener("toggle",fit,true)}
-$$(".gl button").forEach(function(b){b.addEventListener("click",function(){var d=D.createElement("dialog");d.className="lb";d.innerHTML='<img src="'+b.dataset.full+'" alt="'+esc($("img",b).alt)+'"><button type="button" aria-label="Close">×</button>';D.body.appendChild(d);d.addEventListener("click",function(){d.close()});d.addEventListener("close",function(){d.remove()});d.showModal()})});
-/* the heads open their worlds when they are seen (the first page does it by itself) */
-if(!$("#skini")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)$$(D.documentElement.classList.contains("vt")?".pen:not(.shp)":".pen:not(.shp),.kx1").forEach(function(k){k.classList.add("w");new IntersectionObserver(function(e,o){if(e[0].isIntersecting){k.classList.add("in");o.disconnect()}},{threshold:.3}).observe(k)});
-/* store filter */
-$$("[data-f]").forEach(function(b){b.addEventListener("click",function(){$$("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$$("[data-g]").forEach(function(c){c.hidden=!!b.dataset.f&&c.dataset.g!==b.dataset.f})})});
-/* header and menu */
-var hd=$(".hd"),bg=$(".bg"),ly=scrollY,dark=hd.classList.contains("hd-dark"),hero=$(".hero,.tp");
-var clT=0;$$("#nav li").forEach(function(l,i){l.style.setProperty("--i",i)});
-/* one button: its two lines turn into the X and back; the panel unrolls and rolls back slowly (.cl keeps the header still meanwhile) */
-function menu(o,key){if(o===hd.classList.contains("open"))return;clearTimeout(clT);hd.classList.toggle("open",o);hd.classList.toggle("cl",!o);if(!o)clT=setTimeout(function(){hd.classList.remove("cl")},1100);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu");if(o){if(key)setTimeout(function(){$("#nav a").focus()},60)}else if($("#nav").contains(D.activeElement))bg.focus()}
-bg.addEventListener("click",function(e){menu(!hd.classList.contains("open"),e.detail===0)});D.addEventListener("keydown",function(e){if(e.key==="Escape"&&hd.classList.contains("open"))menu(false)});
-D.addEventListener("click",function(e){if(hd.classList.contains("open")&&!e.target.closest("#nav,.bg"))menu(false)});
-var tx=null;D.addEventListener("touchstart",function(e){tx=hd.classList.contains("open")?e.touches[0].clientX:null},{passive:true});D.addEventListener("touchend",function(e){if(tx!==null&&Math.abs(e.changedTouches[0].clientX-tx)>50)menu(false)},{passive:true});
-var he=0;function hm(){he=hero?hero.offsetTop+hero.offsetHeight-70:0}hm();addEventListener("load",hm);addEventListener("resize",hm);
-function top(){var y=scrollY;if(Math.abs(y-ly)>6){hd.classList.toggle("up",y>ly&&y>120);if(hd.classList.contains("open")&&Math.abs(y-ly)>30)menu(false);ly=y}if(dark)hd.classList.toggle("on",y>he)}
-addEventListener("scroll",function(){requestAnimationFrame(top)},{passive:true});top();
-/* small screens: one calm arrival, slightly before the element is seen */
-if(matchMedia("(max-width:1068px)").matches){var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ao.unobserve(e.target)}})},{rootMargin:"0px 0px 6% 0px"});$$(".grid>li,.wb,.sh,.minds>ul,.im,.tx>*,.sx>*,.nb,.gl~.de dl,.dg").forEach(function(e){if(e.getBoundingClientRect().top>innerHeight*.96){e.classList.add("ap");ao.observe(e)}})}
-/* appear when really on screen */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.2,rootMargin:"0px 0px -6% 0px"});$$("[data-v]").forEach(function(e){io.observe(e)});
-/* forms */
-$$("form[data-form]").forEach(function(f){var k=f.dataset.form,msg=$(".msg",f);
- function chk(x){var e=D.getElementById(x.getAttribute("aria-describedby")),m=!x.value.trim()?(x.type==="email"?"Please enter your email.":"Please fill in this field."):!x.checkValidity()?"This email does not look right, e.g. name@example.com.":"";if(e)e.textContent=m;x.setAttribute("aria-invalid",!!m);return!m}
- $$("[required]",f).forEach(function(x){x.addEventListener("input",function(){if(x.getAttribute("aria-invalid")==="true")chk(x)})});
- f.addEventListener("submit",function(e){e.preventDefault();if(f.elements._hp.value)return;var bad=$$("[required]",f).filter(function(x){return!chk(x)})[0];if(bad){bad.focus();return}
-  var d={};$$("[name]",f).forEach(function(x){if(x.name!=="_hp"&&x.value.trim())d[x.name]=x.value.trim()});
-  var body=(k==="order"?load().map(function(x){return x.q+" x "+P[x.s].n+", "+[P[x.s].k,label(x)].filter(Boolean).join(", ")+": "+gbp(unit(x)*x.q)}).join("\n")+"\nTotal: "+gbp(total())+"\n\n":"")+Object.keys(d).map(function(q){return q[0].toUpperCase()+q.slice(1)+": "+d[q]}).join("\n"),sub={order:"Order request",contact:"Message from the website",newsletter:"Exhibitions list"}[k]+(d.name?", "+d.name:"");
-  if(C.formUrl){var fd=new FormData();fd.append("_key",C.formKey);fd.append("_form",k);fd.append("subject",sub);fd.append("message",body);fd.append("email",d.email);fd.append("name",d.name||"Newsletter");fd.append("_lang","en");fd.append("_to",C.email);msg.textContent="Sending…";fetch(C.formUrl,{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(r){if(r.result!=="success")throw 0;msg.textContent="Thank you. Your message has been sent.";f.reset();if(k==="order")save([])}).catch(function(){msg.textContent="It was not sent. Please write to "+C.email+"."})}
-  else{location.href="mailto:"+C.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);msg.textContent="Your email app opens with the message ready. If it does not, write to "+C.email+"."}})});
-draw();addEventListener("storage",draw)})();
+var D=document,B=D.body,R=B.dataset.root,K="alexmundo-cart",$=function(s,c){return(c||D).querySelector(s)},$$=function(s,c){return[].slice.call((c||D).querySelectorAll(s))};
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function el(t,a,h){var e=D.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
+function gbp(n){return"£"+n.toLocaleString("en-GB",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+var cart=get(K,[]);if(!Array.isArray(cart))cart=[];
+function count(){var n=cart.reduce(function(a,x){return a+x.q},0);$("[data-n]").textContent=n;$(".bag").classList.toggle("zero",!n);$(".bag").setAttribute("aria-label","Cart, "+n+(n===1?" item":" items"))}
+count();
+function said(m,t,link){m.textContent=t;if(link){m.append(" ");m.append(el("a",{href:R+"cart/"},"View cart"))}}
+function add(x,m){var o=cart.filter(function(y){return y.s===x.s&&y.o===x.o})[0];
+ if(o&&x.one){said(m,"This work is already in your cart.",1);return}
+ if(o)o.q=Math.min(20,o.q+x.q);else cart.push(x);
+ var ok=set(K,cart);count();said(m,ok?"Added to your cart.":"Your browser does not allow this site to keep a cart.",ok)}
+/* μενού */
+var mb=$(".men"),nav=$("#nav");
+function menu(o){if(o)B.style.setProperty("--mt",mb.getBoundingClientRect().top+"px");B.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)}
+mb.addEventListener("click",function(){menu(!B.classList.contains("open"))});
+D.addEventListener("click",function(e){if(B.classList.contains("open")&&!nav.contains(e.target)&&!mb.contains(e.target))menu(false)});
+D.addEventListener("keydown",function(e){if(e.key==="Escape"&&B.classList.contains("open")){menu(false);mb.focus()}});
+var y0=0;addEventListener("scroll",function(){if(B.classList.contains("open")){if(Math.abs(scrollY-y0)>40)menu(false)}else y0=scrollY},{passive:true});
+addEventListener("pageshow",function(){menu(false);cart=get(K,[]);count()});
+/* πρωτότυπο στο καλάθι */
+$$("[data-add]").forEach(function(b){b.addEventListener("click",function(){var x=JSON.parse(b.dataset.add);x.q=1;x.o="";add(x,$(".wi .msg"))})});
+/* προϊόν */
+var art=$("[data-full]"),full=art?JSON.parse(art.dataset.full):[];
+function show(i){var z=$(".pm .z"),im=$("img",z),t=$('[data-t="'+i+'"]');if(!z||!full[i])return;im.removeAttribute("srcset");im.src=R+full[i][0];im.width=full[i][1];im.height=full[i][2];im.alt=full[i][3];z.dataset.z=i;$$("[data-t]").forEach(function(b){b.removeAttribute("aria-current")});t.setAttribute("aria-current","true")}
+$$("[data-t]").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.t)})});
+var f=$(".buy");if(f){var it=JSON.parse(f.dataset.item),gr=[];$$("input[type=radio]",f).forEach(function(r){if(gr.indexOf(r.name)<0)gr.push(r.name)});
+ var sel=function(){return gr.map(function(n){var r=$('input[name="'+n+'"]:checked',f);return r?+r.value:null})};
+ var vr=function(s){return it.v.filter(function(v){return v[0].every(function(a){return s.indexOf(a)>-1})})[0]};
+ var upd=function(){var s=sel();if(!it.v.length)return;$$("input[type=radio]",f).forEach(function(r){var t=s.slice();t[gr.indexOf(r.name)]=+r.value;r.disabled=!it.v.some(function(v){return t.every(function(a){return a==null||v[0].indexOf(a)>-1})})});
+  var v=vr(s);if(v)$("[data-price]").textContent=gbp(v[1])};upd();
+ f.addEventListener("change",function(e){if(e.target.type!=="radio")return;if(e.target.dataset.m)show(+e.target.dataset.m);upd();$(".msg",f).textContent=""});
+ f.addEventListener("submit",function(e){e.preventDefault();var s=sel(),m=$(".msg",f),i=s.indexOf(null);
+  if(i>-1){var g=$('input[name="'+gr[i]+'"]',f);said(m,"Choose a "+g.closest("fieldset").querySelector("legend").textContent.toLowerCase()+".");g.focus();return}
+  var v=vr(s),q=Math.max(1,Math.min(20,parseInt(f.q.value,10)||1));f.q.value=q;
+  add({s:it.s,n:it.n,p:v?v[1]:it.p,u:it.u,i:it.i,q:q,o:$$("input[type=radio]:checked",f).map(function(r){return r.nextElementSibling.textContent}).join(", ")},m)})}
+/* μεγέθυνση */
+if(full.length){var L,im,cur=0,mk=function(c,l,d){var b=el("button",{type:"button","class":c,"aria-label":l});b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="'+d+'"/></svg>';return b};
+ var go=function(i){cur=(i+full.length)%full.length;L.classList.remove("big");im.src=R+full[cur][0];im.width=full[cur][1];im.height=full[cur][2];im.alt=full[cur][3]};
+ var open=function(i){if(!L){L=el("dialog",{"class":"lb","aria-label":"Photographs"});var sc=el("div",{"class":"sc"});im=el("img");sc.append(im);var x=mk("x","Close","M5 5l14 14M19 5L5 19"),p=mk("ar pv","Previous photograph","M15 5l-7 7 7 7"),n=mk("ar nx","Next photograph","M9 5l7 7-7 7");L.append(sc,x);if(full.length>1)L.append(p,n);B.append(L);
+   x.onclick=function(){L.close()};p.onclick=function(){go(cur-1)};n.onclick=function(){go(cur+1)};L.addEventListener("close",function(){B.classList.remove("lock")});
+   L.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+   im.onclick=function(e){var r=im.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;L.classList.toggle("big");if(L.classList.contains("big")){sc.scrollLeft=a*im.offsetWidth-innerWidth/2;sc.scrollTop=b*im.offsetHeight-innerHeight/2}};
+   sc.onclick=function(e){if(e.target===sc)L.close()}}
+  go(i);B.classList.add("lock");L.showModal()};
+ $$("[data-z]").forEach(function(b){b.addEventListener("click",function(){open(+b.dataset.z)})})}
+/* φόρμες */
+function bad(fm){var e=$$("input,textarea",fm).filter(function(i){return !i.checkValidity()})[0];if(!e)return false;$(".msg",fm).textContent=e.type==="checkbox"?"Tick the box to agree.":e.type==="email"?"Enter a valid email address.":"Fill in the "+e.name+".";e.focus();return true}
+D.addEventListener("submit",function(e){var fm=e.target;
+ if(fm.matches("[data-news]")){e.preventDefault();if(!bad(fm))$(".msg",fm).textContent="Preview: the newsletter is not connected yet. Nothing was sent or stored."}
+ if(fm.matches("[data-mail]")){e.preventDefault();if(bad(fm))return;location.href="mailto:alexmundoart@gmail.com?subject="+encodeURIComponent("Message from "+fm.name.value)+"&body="+encodeURIComponent(fm.message.value+"\n\n"+fm.name.value+"\n"+fm.email.value);$(".msg",fm).textContent="If nothing opened, write to alexmundoart@gmail.com."}});
+/* καλάθι */
+var C=$("[data-cart]");function draw(){C.textContent="";if(!cart.length){C.append(el("p",{},"Your cart is empty."));var p=el("p");p.append(el("a",{"class":"btn",href:R+"original-art/"},"View original art"));C.append(p);return}
+ var t=0;cart.forEach(function(x,i){t+=x.p*x.q;var r=el("div",{"class":"ci"}),a=el("a",{href:R+x.u}),n=el("div"),q=el("div",{"class":"qt"});a.append(el("img",{src:R+x.i,alt:x.n}));n.append(el("b",{},x.n));if(x.o)n.append(el("span",{"class":"mu"},x.o));if(x.one)n.append(el("span",{"class":"mu"},"Original artwork"));
+  var d=el("button",{type:"button","aria-label":"Remove "+x.n},"Remove");d.onclick=function(){cart.splice(i,1);set(K,cart);count();draw()};n.append(el("br"),d);
+  if(x.one)q.textContent="1";else{var s=el("input",{type:"number",min:1,max:20,value:x.q,"aria-label":"Quantity, "+x.n});s.onchange=function(){x.q=Math.max(1,Math.min(20,parseInt(s.value,10)||1));set(K,cart);count();draw()};q.append(s)}
+  r.append(a,n,q,el("span",{},gbp(x.p*x.q)));C.append(r)});
+ var c=el("div",{"class":"ct"}),s=el("p",{"class":"s"});s.append(el("span",{},"Subtotal"),el("b",{},gbp(t)));c.append(s,el("p",{"class":"mu"},"Shipping is added at checkout."),el("button",{type:"button","class":"btn full",disabled:""},"Checkout"),el("p",{},"Card and PayPal payments are not connected in this preview, so nothing can be charged."));C.append(c)}
+if(C)draw();
+/* παράθυρο newsletter: μία φορά, στην αρχική */
+if(B.classList.contains("home")&&!get("alexmundo-news",0)&&window.HTMLDialogElement)setTimeout(function(){if(D.hidden||B.classList.contains("open")||D.activeElement&&/INPUT|TEXTAREA/.test(D.activeElement.tagName))return;set("alexmundo-news",1);
+ var d=el("dialog",{"class":"pop","aria-labelledby":"pt"}),fm=$("footer .news").cloneNode(true),i=$("input[type=email]",fm),x=el("button",{type:"button","class":"x","aria-label":"Close"});i.id="em2";$("label",fm).setAttribute("for","em2");x.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+ d.append(el("img",{src:R+"assets/logo.gif",alt:"Alex Mundo",width:680,height:96}),el("h2",{id:"pt"},"10% off your first Shop order"),el("p",{},"Join the newsletter and receive a personal code by email. It works once, on prints and apparel."),fm,x);B.append(d);
+ x.onclick=function(){d.close()};d.addEventListener("click",function(e){if(e.target===d)d.close()});d.showModal();x.focus()},9000);
+})();
