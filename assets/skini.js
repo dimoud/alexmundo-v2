@@ -1,7 +1,8 @@
 /* First page. The name stands whole; then four acts. In each one: the word alone → it steps aside → the sculpture rises in
  * bare plaster → paint runs down and gives it its colour → a wave of paint carries us to the next. A word is never behind a figure.
  * Units are screens/100 (u). Act i starts at 225·i: word 48–80 · aside 90–145 · paint 148–225 · wave 232–302, change at 267.
- * Phone: the same acts one under the other, each painted once when it is seen, or by the finger. */
+ * Phone: the same acts one under the other, each painted once when it is seen, or by the finger.
+ * In both, whoever simply waits 3 seconds sees the colour start by itself. */
 (function(){"use strict";
 var D=document,K=window.SkiniKylisis,B=window.Bogia,Z=window.Zontana,S=D.getElementById("skini");if(!K||!S||!Z)return;
 D.documentElement.classList.add("js-ok");
@@ -17,10 +18,16 @@ function lexi(g,a,b){var n=g.length;g.forEach(function(x,i){var p=eo(r(a,i/n*.35
 function metra(){var k=innerWidth+"x"+innerHeight;if(k===geo)return;geo=k;W=innerWidth;H=innerHeight;var nb=on.offsetTop+on.offsetHeight;
  P.forEach(function(p){p.l.style.transform="none";var lw=p.l.offsetWidth,lh=p.l.offsetHeight,lx=p.l.offsetLeft,ly=p.l.offsetTop,mw=p.m.offsetWidth,mh=p.m.offsetHeight,mt=H-mh-parseFloat(getComputedStyle(p.m).bottom),L=p.z.querySelector(".a").offsetLeft;
   var fl=W/2-mw/2+p.zn[0]*mw,room=fl-L-Math.max(24,W*.02);p.sc=Math.min(.62,room/lw);p.x0=(W-lw)/2-lx;p.tx=L-lx;p.ty=H*.42-ly-p.sc*lh*.5;p.pe=p.i?H*1.05:Math.max(0,nb+H*.015-mt);p.pw=p.i?p.pe:Math.max(p.pe,ly+lh+H*.02-mt);p.y0=p.i?H*.52-ly-lh/2:0})}
+/* Paint has two causes: the scroll, and waiting. After 3 still seconds in front of a figure its colour comes down by itself (5 s);
+ * whichever is further ahead is shown, so the two never fight and nothing runs backwards. */
+var ANA=3,ROI=5;
+function vafi(p){p.f.set(Math.max(p.w||0,p.c?p.a0+(1-p.a0)*sm(p.c):0))}
+function fainetai(p){if(pinned()){var q=u-CY*p.i;return p.i===cur&&q<232&&(p.i?q>=134:q<=45||q>=134)}if(!p.see)return false;var b=p.m.getBoundingClientRect();return Math.min(b.bottom,innerHeight)-Math.max(b.top,0)>.45*Math.min(b.height,innerHeight)}
+function anamoni(p,raw,mv){if(RED||!p.f.g||p.f.k>=1||(!p.i&&!F.on))return false;if(!p.c){if(mv||!fainetai(p)){p.an=0;return false}p.an=(p.an||0)+Math.min(.25,raw/1000);if(p.an<ANA)return true;p.a0=p.f.k}p.c=Math.min(1,(p.c||0)+Math.min(.05,raw/1000)/(ROI*(1-.6*p.a0)));vafi(p);return true}
 function act(p,show,inn,s,pr,near,dn){op(p.e,show);if(show<=0)return;var a=sm(r(s,0,.56)),b=eo(r(s,.5,1));
  p.m.style.transform="translate3d(-50%,"+((1-b)*K.lerp(p.pe,p.pw,dn)).toFixed(1)+"px,0) scale("+(1+near*.06).toFixed(4)+")";
  p.l.style.transform="translate3d("+K.lerp(p.x0,p.tx,a).toFixed(1)+"px,"+K.lerp(p.y0,p.ty,a).toFixed(1)+"px,0) scale("+K.lerp(1,p.sc,a).toFixed(4)+")";
- lexi(p.gr,inn,0);op(p.z,eo(r(s,.7,1)));p.f.set(pr)}
+ lexi(p.gr,inn,0);op(p.z,eo(r(s,.7,1)));p.w=pr;vafi(p)}
 var clean=true;
 function still(){if(clean)return;clean=true;geo="";P.forEach(function(p){[p.e,p.m,p.l,p.z].concat(p.gr).forEach(function(e){["transform","opacity","visibility"].forEach(function(k){e.style[k]=""})})});LT.concat(eis,ve).forEach(function(e){["transform","opacity","visibility"].forEach(function(k){e.style[k]=""})});if(KY)KY(0)}
 function grapse(t){if(!pinned())return still();clean=false;metra();u=t*END;var ex=r(u,22,52);op(eis,1-ex);eis.style.transform="translate3d(0,"+(-ex*6).toFixed(2)+"svh,0)";op(on,1-r(u,50,58));eidan();
@@ -77,16 +84,13 @@ function fish(dt,T){if(!PS||!F.on)return;var w=innerWidth,h=innerHeight,pn=pinne
  PS.draw({x:F.x,y:F.y+Math.sin(T*.9)*L*.012,z:F.z,yaw:F.a+.035*F.am*Math.sin(F.ph+.6),pitch:F.p,roll:F.w*.10,L:L,ph:F.ph,amp:F.am,bend:F.b,T:T,jaw:.28+.28*Math.sin(T*1.9),gill:.5+.5*Math.sin(T*1.9-1.1),row:T*(1.7+1.2*(1-near)),hy:F.hy,hp:F.hp,fog:back?.16+.42*Math.max(0,Math.min(1,-F.z/420)):0,fc:[.13,.30,.38],cam:1500,dx:(M.x>0?M.x/w:.5)*.4,dy:u*.004});
  var g0=P[0].f.g;if(g0&&pn){var b=P[0].m.getBoundingClientRect(),s=back?0:Math.max(0,Math.min(1,F.z/200));g0.sd[0]=(F.x+F.z*.22-b.left)/b.height;g0.sd[1]=(F.y+F.z*.34-b.top)/b.height;g0.sd[2]=L/b.height*.62;g0.sd[3]+=(.42*s-g0.sd[3])*Math.min(1,dt*3);if(g0.sd[3]>.004)P[0].f.dirty=true}
  if(U)U.splat((F.x-Math.cos(F.a)*L*.9)/w,F.y/h,Math.cos(F.a)*F.v*L/h*.016,Math.sin(F.ph)*.004*F.am,.0016,0)}
-/* before anyone touches anything, one stroke of paint crosses the hair: it shows what the hand can do */
-var au=0;
-function auto(dt){var f=P[0].f;if(RED||au>1||!f.g||!F.on||u>70||M.l){return}au+=dt/6.5;var q=sm(r(au,.42,1));if(q>0&&q<1){f.hand(.37+.36*q,.17+.07*Math.sin(q*7),.17);}if(au>=1)f.away()}
 function loop(t){run=false;if(!vis||D.hidden)return;var raw=t-last,dt=Math.min(.05,Math.max(.001,raw/1000)),T=t/1000;last=t;ms=raw;
- var y=scrollY;sv=(y-sy)/Math.max(1,H)/dt;sy=y;
+ var y=scrollY,mv=Math.abs(y-sy)>1;sv=(y-sy)/Math.max(1,H)/dt;sy=y;
  if(U&&(pinned()||y<H*1.1)){var p=P[cur].tone;U.pal=p;U.pm=pinned()?(cur?1:r(u,60,140)*.55):0;U.g=pinned()?[.5,K.lerp(.60,.46,r(u,90,145))]:[.5,.45];U.gr=pinned()?[.40,.50]:[.46,.40];U.glow=pinned()?.74:.72;
   if(DESK&&Math.abs(sv)>.1){var q=Math.max(-1,Math.min(1,sv*.22));U.splat(.22,.55,0,-q*.018,.04,0);U.splat(.78,.45,0,-q*.018,.04,0)}
   U.frame(dt,raw)}
- letters(dt,T);fish(dt,T);auto(dt);
- var more=false,aw=P[cur].f;if(DESK&&!RED&&aw.g&&T-M.t>2.2&&(au>1||cur)){aw.t.ls=.7;aw.t.lx=aw.g.asp*(.5+.62*Math.sin(T*.26));aw.t.ly=.22+.16*Math.cos(T*.19);aw.t.tx=.012*Math.sin(T*.24);aw.t.ty=.005*Math.cos(T*.19)}P.forEach(function(p){if(!DESK&&!RED&&p.see&&p.k<1){var mb=p.m.getBoundingClientRect(),vh=innerHeight,wk=p.i?r(mb.top+mb.height*.5,vh*.92,vh*.42):r(y,8,vh*.42);if(wk-p.k>.0008){p.k+=(wk-p.k)*(1-Math.exp(-dt*3.2));if(p.k>.997)p.k=1;p.f.set(sm(p.k));more=true}}if(p.f.step(dt))more=true});
+ letters(dt,T);fish(dt,T);
+ var more=false,aw=P[cur].f;if(DESK&&!RED&&aw.g&&T-M.t>2.2&&(cur||aw.k>=1)){aw.t.ls=.7;aw.t.lx=aw.g.asp*(.5+.62*Math.sin(T*.26));aw.t.ly=.22+.16*Math.cos(T*.19);aw.t.tx=.012*Math.sin(T*.24);aw.t.ty=.005*Math.cos(T*.19)}P.forEach(function(p){if(!DESK&&!RED&&p.see&&p.k<1){var mb=p.m.getBoundingClientRect(),vh=innerHeight,wk=p.i?r(mb.top+mb.height*.5,vh*.92,vh*.42):r(y,8,vh*.42);if(wk-p.k>.0008){p.k+=(wk-p.k)*(1-Math.exp(-dt*3.2));if(p.k>.997)p.k=1;p.w=sm(p.k);vafi(p);more=true}}if(anamoni(p,raw,mv))more=true;if(p.f.step(dt))more=true});
  if(raw>27&&raw<160){if(++lag>20){lag=0;P.forEach(function(p){if(p.f.g&&p.f.g.q>.5){p.f.g.q*=.8;p.f.dirty=true}});if(PS&&PS.q>.6)PS.q*=.85}}else if(lag)lag-=.5;
  if(U||more||u<66)kick()}
 new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;kick()}).observe(pin);D.addEventListener("visibilitychange",kick);
