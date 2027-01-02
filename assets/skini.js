@@ -2,7 +2,7 @@
  * bare plaster → paint runs down and gives it its colour → a wave of paint carries us to the next. A word is never behind a figure.
  * Units are screens/100 (u). Act i starts at 225·i: word 48–80 · aside 90–145 · paint 148–225 · wave 232–302, change at 267.
  * Phone: the same acts one under the other, each painted once when it is seen, or by the finger.
- * In both, whoever simply waits 3 seconds sees the colour start by itself. */
+ * In both, whoever simply waits 2 seconds sees the colour start by itself. */
 (function(){"use strict";
 var D=document,K=window.SkiniKylisis,B=window.Bogia,Z=window.Zontana,S=D.getElementById("skini");if(!K||!S||!Z)return;
 D.documentElement.classList.add("js-ok");
@@ -18,9 +18,9 @@ function lexi(g,a,b){var n=g.length;g.forEach(function(x,i){var p=eo(r(a,i/n*.35
 function metra(){var k=innerWidth+"x"+innerHeight;if(k===geo)return;geo=k;W=innerWidth;H=innerHeight;var nb=on.offsetTop+on.offsetHeight;
  P.forEach(function(p){p.l.style.transform="none";var lw=p.l.offsetWidth,lh=p.l.offsetHeight,lx=p.l.offsetLeft,ly=p.l.offsetTop,mw=p.m.offsetWidth,mh=p.m.offsetHeight,mt=H-mh-parseFloat(getComputedStyle(p.m).bottom),L=p.z.querySelector(".a").offsetLeft;
   var fl=W/2-mw/2+p.zn[0]*mw,room=fl-L-Math.max(24,W*.02);p.sc=Math.min(.62,room/lw);p.x0=(W-lw)/2-lx;p.tx=L-lx;p.ty=H*.42-ly-p.sc*lh*.5;p.pe=p.i?H*1.05:Math.max(0,nb+H*.015-mt);p.pw=p.i?p.pe:Math.max(p.pe,ly+lh+H*.02-mt);p.y0=p.i?H*.52-ly-lh/2:0})}
-/* Paint has two causes: the scroll, and waiting. After 3 still seconds in front of a figure its colour comes down by itself (5 s);
+/* Paint has two causes: the scroll, and waiting. After 2 still seconds in front of a figure its colour comes down by itself (5 s);
  * whichever is further ahead is shown, so the two never fight and nothing runs backwards. */
-var ANA=3,ROI=5;
+var ANA=2,ROI=5;
 function vafi(p){p.f.set(Math.max(p.w||0,p.c?p.a0+(1-p.a0)*sm(p.c):0))}
 function fainetai(p){if(pinned()){var q=u-CY*p.i;return p.i===cur&&q<232&&(p.i?q>=134:q<=45||q>=134)}if(!p.see)return false;var b=p.m.getBoundingClientRect();return Math.min(b.bottom,innerHeight)-Math.max(b.top,0)>.45*Math.min(b.height,innerHeight)}
 function anamoni(p,raw,mv){if(RED||!p.f.g||p.f.k>=1||(!p.i&&!F.on))return false;if(!p.c){if(mv||!fainetai(p)){p.an=0;return false}p.an=(p.an||0)+Math.min(.25,raw/1000);if(p.an<ANA)return true;p.a0=p.f.k}p.c=Math.min(1,(p.c||0)+Math.min(.05,raw/1000)/(ROI*(1-.6*p.a0)));vafi(p);return true}
@@ -104,6 +104,7 @@ function hand(e){if(e.type==="pointermove"&&e.clientX===M.cx&&e.clientY===M.cy)r
  P.forEach(function(p){if(!p.f.g||pinned()&&p.i!==cur)return;var m=p.m.getBoundingClientRect();if(yy<m.top-60||yy>m.bottom+60)return;p.f.hand((x-m.left)/m.width,(yy-m.top)/m.height,.095)});kick()}
 if(!RED){pin.addEventListener("pointermove",hand,{passive:true});pin.addEventListener("pointerdown",hand,{passive:true});pin.addEventListener("touchmove",dax,{passive:true});["touchend","touchcancel"].forEach(function(x){pin.addEventListener(x,afise,{passive:true})});pin.addEventListener("pointerleave",function(){P.forEach(function(p){p.f.away()});kick()})}
 ve.addEventListener("click",function(){var h=S.offsetHeight-innerHeight,n=u,g=P.map(function(p,i){return CY*i+228}).filter(function(x){return x>n+12})[0];scrollTo({top:g?S.offsetTop+h*g/END:S.offsetTop+S.offsetHeight,behavior:RED?"auto":"smooth"})});
+Z.klisi(function(x,y){if(!vis)return;P.forEach(function(p){if(p.f.g)p.f.klisi(x,y)});kick()});
 function xana(){geo="";LC=[];P.forEach(function(p){p.f.dirty=true});requestAnimationFrame(function(){if(pinned())grapse(u/END);kick()})}
 addEventListener("resize",xana);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(xana);
 /* ───────── opening: nothing is shown before it is ready, then one thing after the other, once */

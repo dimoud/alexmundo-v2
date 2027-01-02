@@ -24,13 +24,15 @@ if(fm){var sl=fm.dataset.product,p=P[sl],pick=function(){return $$("fieldset",fm
 var ds=$(".ds");if(ds){var fit=function(){ds.style.setProperty("--dt",Math.min(96,innerHeight-ds.offsetHeight-24)+"px")};fit();addEventListener("resize",fit);addEventListener("load",fit);ds.addEventListener("toggle",fit,true)}
 $$(".gl button").forEach(function(b){b.addEventListener("click",function(){var d=D.createElement("dialog");d.className="lb";d.innerHTML='<img src="'+b.dataset.full+'" alt="'+esc($("img",b).alt)+'"><button type="button" aria-label="Close">×</button>';D.body.appendChild(d);d.addEventListener("click",function(){d.close()});d.addEventListener("close",function(){d.remove()});d.showModal()})});
 /* the heads open their worlds when they are seen (the first page does it by itself) */
-if(!$("#skini")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)$$(".pen:not(.shp),.kx1").forEach(function(k){k.classList.add("w");new IntersectionObserver(function(e,o){if(e[0].isIntersecting){k.classList.add("in");o.disconnect()}},{threshold:.3}).observe(k)});
+if(!$("#skini")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)$$(D.documentElement.classList.contains("vt")?".pen:not(.shp)":".pen:not(.shp),.kx1").forEach(function(k){k.classList.add("w");new IntersectionObserver(function(e,o){if(e[0].isIntersecting){k.classList.add("in");o.disconnect()}},{threshold:.3}).observe(k)});
 /* store filter */
 $$("[data-f]").forEach(function(b){b.addEventListener("click",function(){$$("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$$("[data-g]").forEach(function(c){c.hidden=!!b.dataset.f&&c.dataset.g!==b.dataset.f})})});
 /* header and menu */
 var hd=$(".hd"),bg=$(".bg"),ly=scrollY,dark=hd.classList.contains("hd-dark"),hero=$(".hero,.tp");
-function menu(o){hd.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);if(o)$(".nx").focus();else if(D.activeElement&&$("#nav").contains(D.activeElement))bg.focus()}
-bg.addEventListener("click",function(){menu(true)});$(".nx").addEventListener("click",function(){menu(false)});D.addEventListener("keydown",function(e){if(e.key==="Escape"&&hd.classList.contains("open"))menu(false)});
+var clT=0;$$("#nav li").forEach(function(l,i){l.style.setProperty("--i",i)});
+/* one button: its two lines turn into the X and back; the panel unrolls and rolls back slowly (.cl keeps the header still meanwhile) */
+function menu(o,key){if(o===hd.classList.contains("open"))return;clearTimeout(clT);hd.classList.toggle("open",o);hd.classList.toggle("cl",!o);if(!o)clT=setTimeout(function(){hd.classList.remove("cl")},1100);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu");if(o){if(key)setTimeout(function(){$("#nav a").focus()},60)}else if($("#nav").contains(D.activeElement))bg.focus()}
+bg.addEventListener("click",function(e){menu(!hd.classList.contains("open"),e.detail===0)});D.addEventListener("keydown",function(e){if(e.key==="Escape"&&hd.classList.contains("open"))menu(false)});
 D.addEventListener("click",function(e){if(hd.classList.contains("open")&&!e.target.closest("#nav,.bg"))menu(false)});
 var tx=null;D.addEventListener("touchstart",function(e){tx=hd.classList.contains("open")?e.touches[0].clientX:null},{passive:true});D.addEventListener("touchend",function(e){if(tx!==null&&Math.abs(e.changedTouches[0].clientX-tx)>50)menu(false)},{passive:true});
 var he=0;function hm(){he=hero?hero.offsetTop+hero.offsetHeight-70:0}hm();addEventListener("load",hm);addEventListener("resize",hm);

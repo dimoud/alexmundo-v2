@@ -17,7 +17,7 @@
 --edge:max(6%,calc(50% - 612px));--fs-1:40px;--fs-2:26px;--fs-3:18px;--fs-4:16px;--fs-5:14px;--sec:104px;--ease:cubic-bezier(.22,.7,.2,1)}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 body{font:400 var(--fs-4)/1.6 Geologica,system-ui,sans-serif;color:var(--ink);background:var(--wall);overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-img,svg,canvas{display:block;max-width:100%}img{height:auto}ul{list-style:none;padding:0}a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}input{accent-color:var(--fish)}
+img,svg,canvas{display:block;max-width:100%}img{height:auto}ul{list-style:none;padding:0}a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a,button{-webkit-tap-highlight-color:transparent}input{accent-color:var(--fish)}
 h1,h2,h3{font-size:var(--fs-1);line-height:1.15;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 [hidden]{display:none!important}::selection{background:var(--fish);color:#fff}
 :focus-visible{outline:2px solid var(--fish);outline-offset:3px;border-radius:4px}
@@ -34,7 +34,7 @@ main{flex:1 0 auto;min-width:0;width:100%}
 .hd-dark:not(.on){background:none;color:#fff}
 .lg{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 #nav{margin-left:auto}#nav ul{display:flex;gap:28px}#nav a{display:block;padding:10px 0;font-size:15px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .35s var(--ease)}#nav a:hover,#nav a[aria-current]{background-size:100% 2px}
-.nx,.bg{display:none}.bag{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}.bag b{position:absolute;right:0;top:3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--fish);color:#fff;font-size:12px;line-height:18px;text-align:center}
+.bg{display:none}.bag{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}.bag b{position:absolute;right:0;top:3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--fish);color:#fff;font-size:12px;line-height:18px;text-align:center}
 .ss-velos{position:absolute;left:50%;bottom:22px;margin-left:-22px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;opacity:1;transition:opacity .5s}.ss-velos.off{opacity:0;pointer-events:none}
 .bts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 /* κάρτες */
@@ -104,8 +104,12 @@ footer{position:relative;background:var(--ink);color:#fff;--xsig-color:#c4ccd4}.
 :root{--edge:20px;--fs-1:26px;--fs-2:20px;--fs-3:16px;--fs-4:15px;--sec:44px}
 .pt{padding-top:72px}.sh{margin-bottom:24px}.sh p{margin-top:8px}.ce{margin-top:28px}.bt{height:42px}
 .hd>.edge{height:56px;gap:4px}.lg{margin-right:auto;font-size:14px}.bg{display:grid;gap:7px;place-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;order:3}.bg i{width:22px;height:2px;background:currentColor}.bag{margin:0}
-#nav{position:fixed;inset:0 0 auto auto;width:min(74vw,300px);height:100dvh;margin:0;padding:64px 24px 24px;background:var(--wall);color:var(--ink);text-align:right;transform:translateX(102%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
-.open #nav{transform:none;visibility:visible;transition:transform .35s var(--ease);box-shadow:0 0 0 100vmax rgba(16,22,29,.5)}#nav ul{display:block}#nav a{padding:12px 0;font-size:17px}.nx{display:block;position:absolute;right:12px;top:6px;width:44px;height:44px;border:0;background:none;font-size:28px}.hd.up:not(.open){transform:translateY(-101%)}.hd.open{transform:none}
+#nav{position:fixed;inset:0 0 auto auto;width:min(74vw,300px);height:100dvh;margin:0;padding:64px 24px 24px;background:var(--wall);color:var(--ink);text-align:right;clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path 1.05s var(--mom),visibility 0s 1.05s}
+.hd{--mom:cubic-bezier(.3,.05,.1,1)}@supports (transition-timing-function:linear(0,1)){.hd{--mom:linear(0.000,0.094,0.274,0.456,0.609,0.727,0.814,0.875,0.918,0.947,0.966,0.979,0.987,0.993,0.996,0.999,1.000)}}
+.hd::before{content:"";position:fixed;inset:0;height:100dvh;background:rgba(6,9,12,.58);opacity:0;visibility:hidden;transition:opacity 1.05s var(--mom),visibility 0s 1.05s}.hd.open::before{opacity:1;visibility:visible;transition-delay:0s}
+#nav li{opacity:0;transform:translate3d(44px,0,0);transition:transform .8s var(--mom),opacity .45s linear}.open #nav li{opacity:1;transform:none;transition:transform 1.2s var(--mom) calc(.10s + var(--i)*.055s),opacity .6s linear calc(.14s + var(--i)*.055s)}
+.bg{position:relative;z-index:2}.bg i{transition:transform .9s var(--mom)}.open .bg i:first-child{transform:translateY(4.5px) rotate(45deg)}.open .bg i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.open #nav{clip-path:inset(0);visibility:visible;transition:clip-path 1.05s var(--mom)}#nav ul{display:block}#nav a{padding:12px 0;font-size:17px}.hd.up:not(.open):not(.cl){transform:translateY(-101%)}.hd.open,.hd.cl{transform:none}
 .g3,.g4{grid-template-columns:1fr 1fr;gap:24px 12px}.g2{gap:12px}.od>li{width:calc(50% - 6px)}.od4>li{width:calc(50% - 6px)}.gr4{margin-bottom:36px}.gr4 h2{margin-bottom:14px}.od{gap:24px 12px}.card a{grid-template-columns:1fr}.ph{margin-bottom:8px}.cn,.g4 .cn{font-size:15px}.cs{grid-row:auto;font-size:13px}.cp,.g4 .cp{text-align:left;font-size:14px}
 .wg{grid-template-columns:1fr;gap:20px}.wb .ph{height:auto;aspect-ratio:1}
 .st{display:block;min-height:0;padding-bottom:36px}.st .si{position:static;height:240px}.st .si img{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.sx{width:auto;margin-top:8px}.sx p{margin-top:10px}.sx p:last-child{margin-top:18px}
@@ -116,7 +120,7 @@ footer{position:relative;background:var(--ink);color:#fff;--xsig-color:#c4ccd4}.
 .gl .n{position:relative}.de{padding-top:20px}.ds{position:static}.add{width:100%}.pc{margin-top:4px}dl{grid-template-columns:92px 1fr}.op span{padding:0 11px;font-size:14px}.dg svg{max-height:270px}
 .ft{grid-template-columns:1fr 1fr;gap:24px 20px;padding-block:36px 24px}.ft>:first-child{grid-column:1/-1}.ft li a{padding:7px 0;font-size:14px}.ft>:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px}.bar{bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.open .bag{visibility:hidden}
+.bag{transition:opacity .5s,visibility 0s}.open .bag{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 @media (min-width:600px) and (max-width:900px){.g3,.g4{grid-template-columns:repeat(3,1fr)}.od>li,.od4>li{width:calc((100% - 24px)/3)}}
 
 /* ═════════ σκούρα αίθουσα: όλη η σελίδα ═════════ */
@@ -241,6 +245,19 @@ b,strong{font-weight:600}
 .cop>.edge{display:block;padding-bottom:var(--sec)}.cf{height:auto!important;padding:0}.cf .mf{height:44svh!important;margin:0 auto 16px!important}}
 @media (max-width:900px){.sl{padding-top:10px}}
 .sg .lz>div{pointer-events:auto}
+
+/* from page to page: the work itself travels, everything else dissolves */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.hd{view-transition-name:hd}::view-transition{pointer-events:none;background:#0b0d10}
+::view-transition-old(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.4,0,.6,1)}::view-transition-new(root){animation-duration:.7s;animation-delay:.26s;animation-timing-function:cubic-bezier(.2,0,.3,1)}
+::view-transition-group(hd){z-index:2}::view-transition-old(hd),::view-transition-new(hd){animation-duration:.5s}
+::view-transition-group(work){z-index:1;animation-duration:1.15s;animation-timing-function:cubic-bezier(.3,.05,.1,1);animation-timing-function:linear(0.000,0.094,0.274,0.456,0.609,0.727,0.814,0.875,0.918,0.947,0.966,0.979,0.987,0.993,0.996,0.999,1.000)}
+::view-transition-old(work),::view-transition-new(work){height:100%;width:100%;object-fit:cover;animation-duration:.7s}
+/* a work that arrived in colour stays in colour */
+.js.vt .sg .mf img{opacity:1}.js.vt .sg .mf.gl img{opacity:0;transition:opacity 0s .5s}
+/* phones that ask first: one small button for the light */
+.klb{display:flex;margin:0 auto 16px;background:none!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor}.klb[hidden]{display:none}
 /* ============================================================
    ΥΠΟΓΡΑΦΗ SELIDIO DESIGNS, v2 (29/12/2026): ίδια σε όλους τους ιστότοπους
    Μία γραμμή: Σχεδίαση ιστοτόπου, σήμα, όνομα | δικαιώματα και έτος. Φόντο, χρώμα και γράμματα τα παίρνει από το υποσέλιδο της σελίδας.
